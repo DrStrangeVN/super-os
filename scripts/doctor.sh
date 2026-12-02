@@ -14,5 +14,6 @@ done
 SIZE=$(wc -c < "$REPO_DIR/skills/super-os/SKILL.md" | tr -d ' ')
 [ "$SIZE" -le 8192 ] && echo "[OK] SKILL.md size=$SIZE bytes <= 8192" || { echo "[ERR] SKILL.md too large: $SIZE"; ERRORS=$((ERRORS+1)); }
 node --check "$REPO_DIR/scripts/super.mjs" || ERRORS=$((ERRORS+1))
+bash -n "$REPO_DIR/scripts/auto-sync-daemon.sh" || ERRORS=$((ERRORS+1))
 node "$REPO_DIR/scripts/super.mjs" --self-test || ERRORS=$((ERRORS+1))
 [ "$ERRORS" -eq 0 ] && echo "Doctor finished cleanly." || exit 1
