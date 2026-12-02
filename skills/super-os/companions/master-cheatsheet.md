@@ -3,6 +3,7 @@
 ```text
 Lệnh 1 chạm ngoài Terminal:
   super                               In bảng cheatsheet này
+  super macros                        In 8 mẫu lệnh chat 1 chạm (/super upgrade, audit, ui, test, fix, ship...)
   super status                        Xem toàn bộ 12 repo, SHA, số engine & trạng thái symlink
   super doctor                        Chạy kiểm tra sức khỏe đồng loạt cả 12 bộ
   super update [--sync]               Kéo bản mới nhất cả dàn (--sync để sync lại toàn bộ engine upstream)
@@ -11,13 +12,18 @@ Lệnh 1 chạm ngoài Terminal:
   super clean-dupes [--dry-run]       Dọn symlink hỏng / bản backup thừa
   super route "<việc>"                Tự tìm bộ super đúng nhất và chạy luôn sub-recommender
 
-Gọi trong AI Chat (chỉ cần nhớ /super nếu lười nhớ tên lẻ):
-  /super <việc bất kỳ>                Tự định tuyến sang đúng 1 hoặc chuỗi nhiều bộ bên dưới
+Gọi nhanh 1 chạm trong AI Chat (tự bung quy trình đầy đủ):
+  /super nâng cấp <app>               Chạy đủ 4 bước khám -> chuẩn T-App/UI -> sửa+build+test live -> báo cáo
+  /super kiểm tra <app>               Khám code + bảo mật + concurrency/UI (chỉ đọc)
+  /super giao diện <app>              Chuẩn hoá UI Liquid Glass + icon + chụp kiểm tra live
+  /super test <app>                   Chạy unit test + Peekaboo / Playwright test app đang chạy
+  /super sửa <app> <lỗi>              Tìm root cause + vá + regression test
+  /super release <app>                Quét secret/SAST + release/codesign check + changelog
 ```
 
 | Nhóm | Tên gọi nhanh | Việc nên giao |
 |---|---|---|
-| **Tổng quản** | `/super` (`/super-os`) | Điều phối mọi việc, đặt lịch sync hoặc kiểm tra toàn hệ thống |
+| **Tổng quản** | `/super` (`/super-os`) | Điều phối mọi việc, chạy macro 1 chạm, đặt lịch sync hoặc kiểm tra toàn hệ thống |
 | **Kinh doanh & Marketing** | `/super-ceo` · `/super-office` | Chiến lược, CFO/LTV-CAC, Sales, Social, SEO, Ads · Hợp đồng VN NĐ30, Excel, Slide |
 | **Code, Auto & Bảo mật** | `/super-dev` · `/super-auto` · `/super-sec` | App/Web/Swift macOS-iOS/Cloud · MCP/n8n/Playwright/Peekaboo · Quét secret/SAST/RLS |
 | **Sáng tạo & Media** | `/super-ui` · `/super-visual` · `/super-video` · `/super-edit` | Giao diện · Ảnh/Icon/Sơ đồ · Tự sinh video · Edit video từ source có sẵn |

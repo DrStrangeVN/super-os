@@ -5,22 +5,36 @@ description: Unified Control Plane & Master Router (/super or /super-os) governi
 
 # super-os (`/super` Master Entry)
 
-Trí's single control plane for ALL **12 `super-*` hubs** plus automated macOS `LaunchAgent` upstream syncing, fleet-wide security sweeps, and symlink hygiene. Never guess which hub owns a task — run `super route` first.
+Trí's single control plane for ALL **12 `super-*` hubs** plus built-in 1-click workflow macros, macOS `LaunchAgent` syncing, fleet security sweeps, and symlink hygiene. Never guess which hub owns a task — run `super route` or execute the matching macro below directly.
 
-## Rule 0 — Route & Manage in 1 Command
+## Rule 0 — Route or Expand Built-in Macro First
 
 ```bash
 super route "<nhiệm vụ bất kỳ>"
+super macros
 super status
 super doctor
-super schedule status
 ```
 
-1. Match Trí's request via `super route` to the winning hub(s).
-2. Read the winning hub's `SKILL.md` (in `~/.agents/skills/<hub>/SKILL.md`) and follow its Rule 0.
-3. For multi-stage deliverables (e.g., Launch Campaign = `super-crawl` -> `super-ceo` -> `super-office` -> `super-visual` -> `super-edit`), hand outputs cleanly between hubs.
+1. **Macro Match:** If Trí's message invokes any Built-in 1-Click Macro below (e.g. `/super upgrade <app>`, `/super nâng cấp <app>`, `/super audit <app>`, `/super ui <app>`, `/super test <app>`, `/super fix <app> <bug>`, `/super ship <app>`, `/super launch <product>`, `/super research <topic>`), immediately read `companions/command-macros.md` and execute every step of that macro automatically without asking Trí to repeat details.
+2. **General Route:** Otherwise match via `super route` to the winning hub(s), read the winning hub's `SKILL.md` (`~/.agents/skills/<hub>/SKILL.md`), and follow its Rule 0.
+3. **Multi-Stage Chain:** Pass outputs cleanly between hubs when chaining deliverables.
+
+## Built-in 1-Click Macros (Short Triggers)
+
+| Trigger (EN / VN) | Auto-Executed Workflow (`companions/command-macros.md`) |
+|---|---|
+| `/super upgrade <app>` · `nâng cấp <app>` | 4-step T-App upgrade: inspect+audit -> T-App/Liquid Glass check -> patch/build/live test -> report |
+| `/super audit <app>` · `kiểm tra <app>` | Read-only inspect, secret/SAST scan, concurrency/RLS/UI health report |
+| `/super ui <app>` · `giao diện <app>` | `super-ui` Tahoe 26 Liquid Glass + `super-visual` icons + code apply + live screenshot check |
+| `/super test <app>` | Unit tests + live UI check (Peekaboo macOS or Playwright/DevTools Web/Electron) |
+| `/super fix <app> <lỗi>` · `sửa <app>` | Root-cause debug -> minimal fix -> regression test -> live re-verify |
+| `/super ship <app>` · `release <app>` | `super-sec-audit --fail-on-high` + release/codesign check + changelog + smoke test |
+| `/super launch <sp>` · `ra mắt <sp>` | GTM chain: `super-crawl` -> `super-ceo` -> `super-office` -> `super-visual` -> `super-edit`/`video` |
+| `/super research <chủ đề>` · `nghiên cứu` | Multi-source crawl + technical/market synthesis tagged `[VERIFIED]`/`[LIKELY]` |
 
 ## Fleet CLI (`super` / `super-os`)
+- `super macros` — print the full 1-click chat macro cheat table (`command-macros.md`)
 - `super status` — inspect git status, SHAs, engine counts & symlinks across all 12 hubs
 - `super doctor [--hub <id>]` — verify every hub's `doctor.sh`, self-tests & binaries
 - `super update [--sync] [--hub <id>]` — pull repos & resync vendored upstream engines
@@ -32,7 +46,7 @@ super schedule status
 
 | Hub | Domain | Quick Trigger / CLI |
 |---|---|---|
-| **`super-os`** | Control Plane, Scheduler & Fleet Manager | `super status`, `super doctor`, `super schedule`, `super route` |
+| **`super-os`** | Control Plane, Macros & Scheduler | `super macros`, `super status`, `super doctor`, `super schedule`, `super route` |
 | **`super-ceo`** | CEO, Business, OKR/KPI, CFO, Sales, Marketing, SEO/GEO, ASO, Social, VN Market | `super-ceo-recommend`, `super-ceo-calc`, `super-ceo-context`, `super-ceo-sprint` |
 | **`super-office`** | Word, Excel P&L, Slides, PDF/OCR, VN NĐ30 & Contracts, Google Workspace | `super-office-recommend` |
 | **`super-dev`** | Full-Stack Web, Backend/DB/RLS, Cloudflare, SwiftUI macOS/iOS T-Apps, Electron, TDD | `super-dev-recommend`, `super-dev-inspect` |

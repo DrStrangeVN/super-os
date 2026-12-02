@@ -385,6 +385,15 @@ function cmdCleanDupes(dryRun) {
   console.log(removed === 0 ? "Skill directories clean: 0 broken symlinks or stale backups found." : `${dryRun ? "Would remove" : "Removed"} ${removed} stale entries.`);
 }
 
+function cmdMacros() {
+  const macrosPath = path.join(ROOT, "skills/super-os/companions/command-macros.md");
+  if (!fs.existsSync(macrosPath)) {
+    console.error(`Missing command macros at ${macrosPath}`);
+    process.exit(1);
+  }
+  console.log(fs.readFileSync(macrosPath, "utf8").trim());
+}
+
 function printCheatsheet() {
   const reg = loadRegistry();
   console.log("=== BỘ 12 SUPER-* HUBS (Chỉ cần nhớ lệnh `super` hoặc `/super`) ===");
@@ -393,6 +402,7 @@ function printCheatsheet() {
     console.log(`  /${h.id.padEnd(13)} | ${cmd.padEnd(22)} | ${h.role}`);
   }
   console.log("\nQuản trị 1 chạm:");
+  console.log("  super macros                        In 8 mẫu lệnh chat 1 chạm (/super upgrade, audit, ui, test, fix, ship...)");
   console.log("  super status                        Xem tình trạng git, engine & symlink cả 12 bộ");
   console.log("  super doctor                        Kiểm tra sức khỏe toàn bộ 12 bộ cùng lúc");
   console.log("  super update [--sync]               Cập nhật + đồng bộ upstream toàn bộ dàn");
@@ -429,6 +439,10 @@ function runSelfTest() {
     const out = routeTask(p.q);
     if (out.primaryHub.id !== p.expect) errs.push(`Route probe "${p.q}" expected ${p.expect}, got ${out.primaryHub.id}`);
   }
+  const macrosPath = path.join(ROOT, "skills/super-os/companions/command-macros.md");
+  if (!fs.existsSync(macrosPath) || fs.statSync(macrosPath).size < 100) {
+    errs.push("Missing or empty skills/super-os/companions/command-macros.md");
+  }
   if (!fs.existsSync(path.join(ROOT, "scripts/auto-sync-daemon.sh"))) {
     errs.push("Missing scripts/auto-sync-daemon.sh");
   }
@@ -452,6 +466,7 @@ if (isEntry) {
   const cmd = args[0] || "cheatsheet";
   if (cmd === "--help" || cmd === "-h" || cmd === "help") { printCheatsheet(); process.exit(0); }
   if (cmd === "status") cmdStatus({ json: args.includes("--json") });
+  else if (cmd === "macros" || cmd === "templates") cmdMacros();
   else if (cmd === "cheatsheet") printCheatsheet();
   else if (cmd === "doctor") {
     const hIdx = args.indexOf("--hub");
