@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "hubs": [
+    {
+      "id": "super-os",
+      "category": "Control Plane",
+      "repoDir": "super-os",
+      "skillName": "super-os",
+      "aliases": ["super"],
+      "recommendBin": null,
+      "doctorScript": "scripts/doctor.sh",
+      "updateScript": "scripts/update.sh",
+      "role": "Unified Control Plane, 1-click CLI (super), and Master Router (/super) across all 12 hubs.",
+      "keywords": ["super status", "quan tri super", "dong bo tat ca", "cheatsheet", "hub nao", "route"],
+      "chainWith": []
+    },
+    {
+      "id": "super-ceo",
+      "category": "Executive & Growth",
+      "repoDir": "super-ceo",
+      "skillName": "super-ceo",
+      "recommendBin": "super-ceo-recommend",
+      "doctorScript": "scripts/doctor.sh",
+      "updateScript": "scripts/update.sh",
+      "role": "CEO Governance, Strategy, OKR/KPI, CFO Unit Econ/Fundraising, Sales, Growth Marketing, SEO/GEO, ASO & Social OS.",
+      "keywords": ["ceo", "kinh doanh", "marketing", "social", "tiktok shop", "shopee", "zalo oa", "koc", "okr", "kpi", "cfo", "ltv", "cac", "goi von", "pitch", "sales", "b2b", "seo", "geo", "aso", "chien luoc", "quang cao", "hook"],
+      "chainWith": ["super-crawl", "super-office", "super-visual", "super-edit"]
+    },
+    {
+      "id": "super-office",
+      "category": "Docs, Legal & Slides",
+      "repoDir": "super-office",
+      "skillName": "super-office",
+      "recommendBin": "super-office-recommend",
+      "doctorScript": "scripts/doctor.sh",
+      "updateScript": "scripts/update.sh",
+      "role": "Word (.docx), VN Nghị định 30 & Contracts, Excel P&L, PDF/OCR (Docling), Google Workspace CLI & Minimalist Slides.",
+      "keywords": ["cong van", "nghi dinh 30", "hop dong", "nda", "phap ly", "docx", "word", "excel", "xlsx", "bang tinh", "pptx", "powerpoint", "slide", "thuyet trinh", "pdf", "ocr", "google sheets", "gmail", "bao gia"],
+      "chainWith": ["super-ceo", "super-visual"]
+    },
+    {
+      "id": "super-dev",
+      "category": "Software Engineering",
+      "repoDir": "super-dev",
+      "skillName": "super-dev",
+      "recommendBin": "super-dev-recommend",
+      "doctorScript": "scripts/doctor.sh",
+      "updateScript": "scripts/update.sh",
+      "role": "Full-Stack Web (Next.js/Vercel), Backend API/Postgres/Supabase, Cloudflare Workers/DO, SwiftUI/macOS T-Apps, Electron, TDD & Debug.",
+      "keywords": ["code", "lap trinh", "nextjs", "react", "fastapi", "backend", "api", "postgres", "supabase", "cloudflare", "workers", "swift", "swiftui", "macos", "t-app", "electron", "tdd", "debug", "fix bug", "refactor", "git", "ci/cd"],
+      "chainWith": ["super-ui", "super-sec", "super-auto"]
+    },
+    {
+      "id": "super-auto",
+      "category": "Automation & Agents",
+      "repoDir": "super-auto",
+      "skillName": "super-auto",
+      "recommendBin": "super-auto-recommend",
+      "doctorScript": "scripts/doctor.sh",
+      "updateScript": "scripts/update.sh",
+      "role": "MCP Servers, Skill Creation, Playwright/Browser-Use, Chrome DevTools, n8n Workflow Bots & macOS Peekaboo Automation.",
+      "keywords": ["automation", "tu dong hoa", "n8n", "mcp", "mcp server", "playwright", "chrome devtools", "browser-use", "peekaboo", "bot", "telegram bot", "webhook", "launchd", "cron", "agent sdk"],
+      "chainWith": ["super-dev", "super-crawl"]
+    },
+    {
+      "id": "super-sec",
+      "category": "Security & Audits",
+      "repoDir": "super-sec",
+      "skillName": "super-sec",
+      "recommendBin": "super-sec-recommend",
+      "doctorScript": "scripts/doctor.sh",
+      "updateScript": "scripts/update.sh",
+      "role": "Static SAST & Secret Audit (super-sec-audit), OWASP/API/Auth RLS Hardening, AI/LLM Security & Authorized Pentesting.",
+      "keywords": ["security", "bao mat", "audit code", "ro ri key", "secret", "sast", "pentest", "red team", "owasp", "lo hong", "rls", "prompt injection", "kali", "incident"],
+      "chainWith": ["super-dev", "super-rea"]
+    },
+    {
+      "id": "super-ui",
+      "category": "UI/UX & Design Systems",
+      "repoDir": "super-ui",
+      "skillName": "super-ui",
+      "recommendBin": "super-ui-recommend",
+      "doctorScript": "scripts/doctor.sh",
+      "updateScript": "scripts/update.sh",
+      "role": "Minimalist UI/UX for iOS 26, macOS Tahoe 26 & Web: Apple Liquid Glass, Inset Workspace, Linear Dark, Swiss Editorial & HIG.",
+      "keywords": ["ui", "ux", "giao dien", "liquid glass", "tahoe", "design system", "frontend ui", "dashboard ui", "landing page ui", "ios ui", "swiftui design"],
+      "chainWith": ["super-dev", "super-visual"]
+    },
+    {
+      "id": "super-visual",
+      "category": "Visuals & Graphics",
+      "repoDir": "super-visual",
+      "skillName": "super-visual",
+      "recommendBin": "super-visual-recommend",
+      "doctorScript": "scripts/doctor.sh",
+      "updateScript": "scripts/update.sh",
+      "role": "Technical Diagrams (D2/Mermaid/Excalidraw), macOS App Icons, SVG Brand Identity, Product Photography, Thumbnails & CMYK Print.",
+      "keywords": ["hinh anh", "thiet ke anh", "app icon", "logo", "svg", "diagram", "so do", "mermaid", "thumbnail", "poster", "anh san pham", "carousel", "in an", "cmyk", "photoshop"],
+      "chainWith": ["super-ui", "super-ceo"]
+    },
+    {
+      "id": "super-video",
+      "category": "Generative Video",
+      "repoDir": "super-video",
+      "skillName": "super-video",
+      "recommendBin": null,
+      "doctorScript": "scripts/doctor.sh",
+      "updateScript": "scripts/update.sh",
+      "role": "From-Scratch Video Creation: HyperFrames HTML/GSAP, Muse Code-to-Video, Remotion, Veo 3.1/Google Flow & Manim Math.",
+      "keywords": ["tao video moi", "sinh video", "remotion", "hyperframes", "manim", "veo", "motion graphics tu dau", "video intro", "code to video"],
+      "chainWith": ["super-edit", "super-visual"]
+    },
+    {
+      "id": "super-edit",
+      "category": "Source-First Video Edit",
+      "repoDir": "super-edit",
+      "skillName": "super-edit",
+      "recommendBin": "super-edit-recommend",
+      "doctorScript": "scripts/doctor.sh",
+      "updateScript": "scripts/update.sh",
+      "role": "Source-First Video Post-Production: probe raw footage, auto-cut silence, viral Shorts, VN .ass subs, LUFS master, CapCut/FCPXML.",
+      "keywords": ["edit video", "sua video", "cat video", "khoang lang", "phu de", "vietsub", "capcut", "fcpxml", "resolve", "lufs", "quay man hinh", "b-roll", "montage", "tiktok cut"],
+      "chainWith": ["super-video", "super-visual"]
+    },
+    {
+      "id": "super-crawl",
+      "category": "Social & Web Intel",
+      "repoDir": "super-crawl",
+      "skillName": "super-crawl",
+      "recommendBin": null,
+      "doctorScript": "scripts/doctor.sh",
+      "updateScript": "scripts/update.sh",
+      "role": "Zero-Login 26-Platform Social/Web Intelligence (TikTok, FB, X, Threads, IG, LinkedIn, Reddit, comments, OSINT & /llms.txt).",
+      "keywords": ["crawl", "cao du lieu", "scrape", "osint", "lay comment", "soi kenh", "tiktok data", "threads", "x.com", "r.jina.ai", "llms.txt", "tim kiem da nguon"],
+      "chainWith": ["super-ceo", "super-auto"]
+    },
+    {
+      "id": "super-rea",
+      "category": "Reverse Engineering",
+      "repoDir": "super-rea",
+      "skillName": "super-rea",
+      "recommendBin": null,
+      "doctorScript": "scripts/doctor.sh",
+      "updateScript": "scripts/update.sh",
+      "role": "Reverse Engineering: Native Mach-O/ELF/PE, Electron ASAR, Web JS Bundles, Mobile APK/IPA, Game Memory & Protocol Forensics.",
+      "keywords": ["reverse engineer", "dich nguoc", "rea", "decompile", "ghidra", "frida", "mach-o", "apk", "asar", "unminif", "unpack", "binary"],
+      "chainWith": ["super-sec", "super-dev"]
+    }
+  ]
+}
