@@ -5,56 +5,41 @@ description: Unified Control Plane & Master Router (/super or /super-os) governi
 
 # super-os (`/super` Master Entry)
 
-Trí's single control plane for ALL **12 `super-*` hubs** plus built-in 1-click workflow macros, macOS `LaunchAgent` syncing, fleet security sweeps, and symlink hygiene. Never guess which hub owns a task — run `super route` or execute the matching macro below directly.
+Trí's single control plane for ALL **12 `super-*` hubs**. Trí normally writes natural Vietnamese or short `/super ...` commands without memorizing exact engine names — `super-os` must analyze the intent, resolve the right Primary + Chain skill repos, and execute the full workflow automatically.
 
-## Rule 0 — Route or Expand Built-in Macro First
+## Rule 0 — Always Analyze & Resolve Skill Repos First
 
 ```bash
-super route "<nhiệm vụ bất kỳ>"
-super macros
-super status
-super doctor
+super route "<nguyên văn câu yêu cầu của Trí>"
 ```
 
-1. **Macro Match:** If Trí's message invokes any Built-in 1-Click Macro below (e.g. `/super upgrade <app>`, `/super nâng cấp <app>`, `/super audit <app>`, `/super ui <app>`, `/super test <app>`, `/super fix <app> <bug>`, `/super ship <app>`, `/super launch <product>`, `/super research <topic>`), immediately read `companions/command-macros.md` and execute every step of that macro automatically without asking Trí to repeat details.
-2. **General Route:** Otherwise match via `super route` to the winning hub(s), read the winning hub's `SKILL.md` (`~/.agents/skills/<hub>/SKILL.md`), and follow its Rule 0.
-3. **Multi-Stage Chain:** Pass outputs cleanly between hubs when chaining deliverables.
+1. **Always Run `super route`:** On ANY `/super <câu tự nhiên hoặc macro>` request, run `super route "<raw request>"` (or read `companions/command-macros.md` if CLI is unavailable). It automatically detects any of the **15 macros** (`upgrade`, `audit`, `ui`, `test`, `fix`, `build`, `ship`, `auto`, `doc`, `design`, `video`, `edit`, `launch`, `research`, `re`), picks Primary + Chain hubs, runs sub-recommenders, and lists exact files + steps.
+2. **Load Only Resolved Repos:** Read ONLY the returned `SKILL.md` (`~/.agents/skills/<hub>/SKILL.md`), playbook/preset, and `engineRefs` — never bulk-load unrelated engines.
+3. **Execute All Steps End-to-End:** Follow the returned `Ordered Execution Steps` across chained hubs without asking Trí to repeat instructions.
 
-## Built-in 1-Click Macros (Short Triggers)
+## 15 Built-in Macros & Natural-Language Intents
 
-| Trigger (EN / VN) | Auto-Executed Workflow (`companions/command-macros.md`) |
-|---|---|
-| `/super upgrade <app>` · `nâng cấp <app>` | 4-step T-App upgrade: inspect+audit -> T-App/Liquid Glass check -> patch/build/live test -> report |
-| `/super audit <app>` · `kiểm tra <app>` | Read-only inspect, secret/SAST scan, concurrency/RLS/UI health report |
-| `/super ui <app>` · `giao diện <app>` | `super-ui` Tahoe 26 Liquid Glass + `super-visual` icons + code apply + live screenshot check |
-| `/super test <app>` | Unit tests + live UI check (Peekaboo macOS or Playwright/DevTools Web/Electron) |
-| `/super fix <app> <lỗi>` · `sửa <app>` | Root-cause debug -> minimal fix -> regression test -> live re-verify |
-| `/super ship <app>` · `release <app>` | `super-sec-audit --fail-on-high` + release/codesign check + changelog + smoke test |
-| `/super launch <sp>` · `ra mắt <sp>` | GTM chain: `super-crawl` -> `super-ceo` -> `super-office` -> `super-visual` -> `super-edit`/`video` |
-| `/super research <chủ đề>` · `nghiên cứu` | Multi-source crawl + technical/market synthesis tagged `[VERIFIED]`/`[LIKELY]` |
+| Short Trigger | Natural Vietnamese Examples | Primary → Chain Hubs |
+|---|---|---|
+| `upgrade` · `nâng cấp` | "nâng cấp app T-Mix", "cải thiện app" | `super-dev` → `super-sec`, `super-ui`, `super-auto` |
+| `audit` · `kiểm tra` | "kiểm tra lộ api key hay lỗ hổng bảo mật" | `super-sec` → `super-dev`, `super-ui` |
+| `ui` · `giao diện` | "menu bar bị đen thui chỉnh lại giao diện" | `super-ui` → `super-visual`, `super-dev`, `super-auto` |
+| `test` · `kiểm thử` | "test live app đang chạy / lỗi console" | `super-auto` → `super-dev` |
+| `fix` · `sửa` | "app bị lag, crash, rò rỉ bộ nhớ" | `super-dev` → `super-auto` |
+| `build` · `xây` | "tạo app mới, làm web mới, viết tool" | `super-dev` → `super-ui`, `super-sec` |
+| `ship` · `release` | "đóng gói dmg, ký mã, deploy production" | `super-sec` → `super-dev`, `super-office`, `super-auto` |
+| `auto` · `tự động hóa` | "viết bot telegram, n8n, mcp server" | `super-auto` → `super-dev` |
+| `doc` · `tài liệu` | "soạn hợp đồng VN, file excel, làm slide" | `super-office` → `super-ceo` |
+| `design` · `thiết kế` | "app icon, sơ đồ, logo, thumbnail" | `super-visual` → `super-ui` |
+| `video` · `tạo video` | "tạo video giới thiệu từ đầu bằng code" | `super-video` → `super-visual`, `super-edit` |
+| `edit` · `cắt video` | "cắt khoảng lặng, gắn vietsub, xuất capcut" | `super-edit` → `super-visual` |
+| `launch` · `ra mắt` | "kế hoạch bán hàng tiktok shop, ltv cac" | `super-ceo` → `super-crawl`, `super-office`, `super-visual` |
+| `research` · `nghiên cứu` | "cào comment tiktok đối thủ, phân tích thị trường" | `super-crawl` → `super-ceo` |
+| `re` · `dịch ngược` | "mổ file binary, unpack asar, soi api ẩn" | `super-rea` → `super-sec` |
 
 ## Fleet CLI (`super` / `super-os`)
-- `super macros` — print the full 1-click chat macro cheat table (`command-macros.md`)
-- `super status` — inspect git status, SHAs, engine counts & symlinks across all 12 hubs
-- `super doctor [--hub <id>]` — verify every hub's `doctor.sh`, self-tests & binaries
-- `super update [--sync] [--hub <id>]` — pull repos & resync vendored upstream engines
+- `super route "<câu tiếng Việt>"` — analyze natural language, detect macro + chain hubs, resolve exact files & steps (`--json`, `--no-run`)
+- `super macros` — print all 15 macros + natural Vietnamese examples
+- `super status` · `super doctor` · `super update [--sync]` — inspect, test & update all 12 hubs
 - `super schedule install|status|run|uninstall` — manage daily macOS `LaunchAgent` (`com.drstrange.super-os-sync`)
-- `super audit-all [--fail-on-high]` — run `super-sec-audit` across all 12 `super-*` repositories
-- `super clean-dupes [--dry-run]` — remove broken skill symlinks and stale backup dirs
-
-## The Complete 12-Hub Map
-
-| Hub | Domain | Quick Trigger / CLI |
-|---|---|---|
-| **`super-os`** | Control Plane, Macros & Scheduler | `super macros`, `super status`, `super doctor`, `super schedule`, `super route` |
-| **`super-ceo`** | CEO, Business, OKR/KPI, CFO, Sales, Marketing, SEO/GEO, ASO, Social, VN Market | `super-ceo-recommend`, `super-ceo-calc`, `super-ceo-context`, `super-ceo-sprint` |
-| **`super-office`** | Word, Excel P&L, Slides, PDF/OCR, VN NĐ30 & Contracts, Google Workspace | `super-office-recommend` |
-| **`super-dev`** | Full-Stack Web, Backend/DB/RLS, Cloudflare, SwiftUI macOS/iOS T-Apps, Electron, TDD | `super-dev-recommend`, `super-dev-inspect` |
-| **`super-auto`** | MCP Servers, Skills, Playwright, Chrome DevTools, n8n Bots, macOS Peekaboo | `super-auto-recommend`, `super-auto-scaffold` |
-| **`super-sec`** | Secret/SAST Audit, OWASP, Cloud/API/RLS Hardening, AI/LLM Security, Pentest | `super-sec-audit`, `super-sec-recommend` |
-| **`super-ui`** | Minimalist UI/UX (iOS/macOS Tahoe/Liquid Glass, Linear, Swiss Editorial) | `super-ui-recommend` |
-| **`super-visual`** | Diagrams, macOS App Icons, SVG Brand, Product Photos, Thumbnails, CMYK Print | `super-visual-recommend` |
-| **`super-video`** | Generative Video from Scratch (HyperFrames, Remotion, Veo/Flow, Manim) | `/super-video` |
-| **`super-edit`** | Source-First Video Post-Production (`probe-source`, jumpcut, `.ass` subs, CapCut/FCPXML) | `super-edit-probe`, `super-edit-recommend` |
-| **`super-crawl`** | Zero-Login 26-Platform Social/Web Intel, Comments & OSINT | `super-crawl` |
-| **`super-rea`** | Reverse Engineering (Mach-O, Electron ASAR, APK/IPA, Web JS Bundles, Game) | `/super-rea` |
+- `super audit-all` · `super clean-dupes [--dry-run]` — fleet SAST sweep & symlink cleanup

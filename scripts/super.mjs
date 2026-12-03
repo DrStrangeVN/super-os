@@ -9,6 +9,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const PROJECTS_ROOT = path.resolve(ROOT, "..");
 const REGISTRY_PATH = path.join(ROOT, "registry.json");
+const MACROS_PATH = path.join(ROOT, "skills/super-os/companions/macros.json");
 const PLIST_LABEL = "com.drstrange.super-os-sync";
 
 function getRealHome() {
@@ -17,11 +18,27 @@ function getRealHome() {
 }
 
 function normalize(str) {
-  return String(str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/[^a-z0-9:\s/.-]+/g, " ").replace(/\s+/g, " ").trim();
+  return String(str || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d")
+    .replace(/[^a-z0-9:\s/.-]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function stripSuperPrefix(qNorm) {
+  return qNorm.replace(/^\/?super(?:-os)?\s+/, "").trim();
 }
 
 function loadRegistry() {
   return JSON.parse(fs.readFileSync(REGISTRY_PATH, "utf8"));
+}
+
+function loadMacros() {
+  if (!fs.existsSync(MACROS_PATH)) return { schemaVersion: 1, macros: [] };
+  return JSON.parse(fs.readFileSync(MACROS_PATH, "utf8"));
 }
 
 function gitInfo(repoPath) {
@@ -79,9 +96,91 @@ export function cmdStatus(opts = {}) {
   return rows;
 }
 
+export function detectMacro(query) {
+  const { macros } = loadMacros();
+  if (!macros.length) return null;
+  const qNorm = stripSuperPrefix(normalize(query));
+  if (!qNorm) return null;
+
+  let best = null;
+  for (const m of macros) {
+    let score = 0;
+    let matchType = "prose";
+    const matchedPatterns = [];
+
+    for (const trig of m.exactTriggers || []) {
+      const tN = normalize(trig);
+      if (!tN) continue;
+      if (qNorm === tN || qNorm.startsWith(`${tN} `)) {
+        score += 20;
+        matchType = "exact";
+        matchedPatterns.push(`exact:${trig}`);
+        break;
+      }
+    }
+
+    for (const pat of m.prosePatterns || []) {
+      const pN = normalize(pat);
+      if (!pN) continue;
+      const esc = pN.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      if (new RegExp(`(?:^|\\s)${esc}(?:$|\\s)`).test(qNorm)) {
+        score += pN.includes(" ") ? 8 : 4;
+        matchedPatterns.push(pat);
+      } else if (pN.length >= 6 && qNorm.includes(pN)) {
+        score += 3;
+        matchedPatterns.push(pat);
+      }
+    }
+
+    if (score >= 7 && (!best || score > best.score)) {
+      best = { ...m, score, matchType, matchedPatterns };
+    }
+  }
+  return best;
+}
+
+function resolveHubRecommendation(hub, query, realHome) {
+  const skillPrefix = `~/.agents/skills/${hub.skillName}`;
+  const item = {
+    hubId: hub.id,
+    skillFile: `${skillPrefix}/SKILL.md`,
+    recommendCmd: hub.recommendBin ? `${hub.recommendBin} --query "${query.replace(/"/g, "'")}"` : null,
+    archetype: null,
+    playbookOrPreset: null,
+    readFirst: [`${skillPrefix}/SKILL.md`],
+    engineRefs: [],
+  };
+  if (!hub.recommendBin) return item;
+  try {
+    const raw = execFileSync(hub.recommendBin, ["--query", query, "--json"], {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "pipe"],
+      env: { ...process.env, HOME: realHome, PATH: `${realHome}/.local/bin:${process.env.PATH}` },
+    });
+    const parsed = JSON.parse(raw);
+    if (parsed.archetype) {
+      item.archetype = { id: parsed.archetype.id, title: parsed.archetype.title };
+    }
+    const pb = parsed.primaryPlaybook || parsed.primaryPreset;
+    if (pb) {
+      item.playbookOrPreset = { id: pb.id, name: pb.name, file: pb.file ? `${skillPrefix}/${pb.file}` : null };
+    }
+    if (Array.isArray(parsed.readFirst)) {
+      item.readFirst = [...new Set([`${skillPrefix}/SKILL.md`, ...parsed.readFirst.map((f) => `${skillPrefix}/${f}`)])];
+    }
+    if (Array.isArray(parsed.engineRefs)) {
+      item.engineRefs = parsed.engineRefs.slice(0, 3).map((f) => `${skillPrefix}/${f}`);
+    }
+  } catch { /* fallback cleanly when sub-bin unavailable in CI */ }
+  return item;
+}
+
 export function routeTask(query, opts = {}) {
   const reg = loadRegistry();
-  const qNorm = normalize(query);
+  const realHome = getRealHome();
+  const qNorm = stripSuperPrefix(normalize(query));
+  const macro = detectMacro(query);
+
   const scored = reg.hubs.map((hub) => {
     let score = 0;
     const matched = [];
@@ -91,38 +190,67 @@ export function routeTask(query, opts = {}) {
       if (new RegExp(`(?:^|\\s)${esc}(?:$|\\s)`).test(qNorm)) {
         score += kwN.includes(" ") ? 7 : 4;
         matched.push(kw);
-      } else if (kwN.length >= 4 && qNorm.includes(kwN)) {
+      } else if (kwN.length >= 5 && qNorm.includes(kwN)) {
         score += 2;
         matched.push(kw);
       }
+    }
+    if (macro && macro.primaryHub === hub.id) {
+      score += macro.matchType === "exact" ? 12 : 5;
+      matched.push(`macro:${macro.id}`);
     }
     return { hub, score, matched };
   }).sort((a, b) => b.score - a.score);
 
   const primary = scored[0].score > 0 ? scored[0] : { hub: reg.hubs.find((h) => h.id === "super-ceo"), score: 0, matched: [] };
-  const secondary = scored.slice(1, 4).filter((x) => x.score >= 4).map((x) => x.hub.id);
-  const chainHubs = [...new Set([...secondary, ...(primary.hub.chainWith || [])])].filter((id) => id !== primary.hub.id).slice(0, 4);
+  const organicSecondary = scored.slice(1, 5).filter((x) => x.score >= 4).map((x) => x.hub.id);
+  const macroChain = macro ? (macro.chainHubs || []) : [];
+  const chainHubs = [...new Set([...organicSecondary, ...macroChain, ...(primary.hub.chainWith || [])])]
+    .filter((id) => id !== primary.hub.id)
+    .slice(0, 4);
 
-  const res = {
+  const secondaryHubs = chainHubs
+    .map((id) => reg.hubs.find((h) => h.id === id))
+    .filter(Boolean)
+    .map((h) => ({ id: h.id, category: h.category, role: h.role, skillFile: `~/.agents/skills/${h.skillName}/SKILL.md` }));
+
+  const resolvedSkills = [];
+  if (opts.run !== false) {
+    resolvedSkills.push(resolveHubRecommendation(primary.hub, query, realHome));
+    for (const secId of chainHubs.slice(0, 2)) {
+      const secHub = reg.hubs.find((h) => h.id === secId);
+      if (secHub) resolvedSkills.push(resolveHubRecommendation(secHub, query, realHome));
+    }
+  }
+
+  const executionSteps = macro
+    ? macro.steps
+    : [
+        `1. Read ${primary.hub.id} entry skill (~/.agents/skills/${primary.hub.skillName}/SKILL.md)${resolvedSkills[0]?.playbookOrPreset?.file ? ` and playbook ${resolvedSkills[0].playbookOrPreset.file}` : ""}.`,
+        chainHubs.length
+          ? `2. Chain secondary hub(s): ${chainHubs.map((c) => `/${c}`).join(", ")} for supporting design/audit/verification.`
+          : `2. Execute task using the primary engine files only (progressive disclosure).`,
+        `3. Verify output/build/runtime before reporting completion.`,
+      ];
+
+  return {
     query,
+    detectedMacro: macro ? { id: macro.id, title: macro.title, matchType: macro.matchType, matchedPatterns: macro.matchedPatterns } : null,
     primaryHub: {
       id: primary.hub.id,
       category: primary.hub.category,
       role: primary.hub.role,
-      skillFile: `~/Projects/${primary.hub.repoDir}/skills/${primary.hub.skillName}/SKILL.md`,
+      skillFile: `~/.agents/skills/${primary.hub.skillName}/SKILL.md`,
+      repoSkillFile: `~/Projects/${primary.hub.repoDir}/skills/${primary.hub.skillName}/SKILL.md`,
       recommendCmd: primary.hub.recommendBin ? `${primary.hub.recommendBin} --query "${query.replace(/"/g, "'")}"` : null,
       matched: primary.matched,
       score: primary.score,
     },
     chainHubs,
+    secondaryHubs,
+    resolvedSkills,
+    executionSteps,
   };
-
-  if (opts.run && primary.hub.recommendBin) {
-    try {
-      res.subRecommendOutput = execFileSync(primary.hub.recommendBin, ["--query", query], { encoding: "utf8" });
-    } catch { /* ignore if sub-bin unavailable in CI */ }
-  }
-  return res;
 }
 
 function cmdDoctor(onlyHub) {
@@ -402,21 +530,33 @@ function printCheatsheet() {
     console.log(`  /${h.id.padEnd(13)} | ${cmd.padEnd(22)} | ${h.role}`);
   }
   console.log("\nQuản trị 1 chạm:");
-  console.log("  super macros                        In 8 mẫu lệnh chat 1 chạm (/super upgrade, audit, ui, test, fix, ship...)");
+  console.log("  super macros                        In 15 mẫu lệnh ngắn & cách gõ tiếng Việt tự nhiên");
+  console.log("  super route \"<câu tiếng Việt>\"      Phân tích câu tự nhiên -> chọn hub + chain + file SKILL.md");
   console.log("  super status                        Xem tình trạng git, engine & symlink cả 12 bộ");
   console.log("  super doctor                        Kiểm tra sức khỏe toàn bộ 12 bộ cùng lúc");
   console.log("  super update [--sync]               Cập nhật + đồng bộ upstream toàn bộ dàn");
   console.log("  super schedule install|status|run   Cài & quản lý LaunchAgent tự động sync hằng ngày");
   console.log("  super audit-all                     Quét secret & SAST toàn bộ 12 super-* repos");
   console.log("  super clean-dupes [--dry-run]       Dọn symlink hỏng / bản backup cũ trong agent dirs");
-  console.log("  super route \"<nhiệm vụ>\"            Tự chọn đúng bộ + gọi luôn sub-recommender");
 }
 
 function runSelfTest() {
   const reg = loadRegistry();
+  const { macros } = loadMacros();
   if (!Array.isArray(reg.hubs) || reg.hubs.length !== 12) {
     throw new Error(`Expected 12 hubs in registry.json, got ${reg.hubs?.length}`);
   }
+  if (!Array.isArray(macros) || macros.length !== 15) {
+    throw new Error(`Expected 15 macros in macros.json, got ${macros?.length}`);
+  }
+  const hubIds = new Set(reg.hubs.map((h) => h.id));
+  for (const m of macros) {
+    if (!hubIds.has(m.primaryHub)) throw new Error(`Macro ${m.id} references unknown primaryHub: ${m.primaryHub}`);
+    for (const c of m.chainHubs || []) {
+      if (!hubIds.has(c)) throw new Error(`Macro ${m.id} references unknown chainHub: ${c}`);
+    }
+  }
+
   const probes = [
     { q: "super status cheatsheet route", expect: "super-os" },
     { q: "xây chiến lược marketing TikTok Shop và OKR CFO LTV CAC", expect: "super-ceo" },
@@ -430,15 +570,35 @@ function runSelfTest() {
     { q: "edit video cắt khoảng lặng thêm phụ đề CapCut", expect: "super-edit" },
     { q: "cào comment tiktok x.com threads và OSINT không cần login", expect: "super-crawl" },
     { q: "reverse engineer dịch ngược APK Mach-O và Electron ASAR", expect: "super-rea" },
+    // 10 natural Vietnamese prose probes
+    { q: "app T-Mix trên thanh menu bar bị đen thui chỉnh lại giao diện cho rõ đẹp hơn", expect: "super-ui" },
+    { q: "tối ưu lại app T-App chạy đang bị lag với kiểm tra xem có rò rỉ bộ nhớ không", expect: "super-dev" },
+    { q: "cào hết comment trên tiktok đối thủ để phân tích thị trường", expect: "super-crawl" },
+    { q: "soạn giúp tôi hợp đồng cộng tác viên chuẩn luật Việt Nam và file excel tính hoa hồng", expect: "super-office" },
+    { q: "cắt bỏ đoạn im lặng trong video quay màn hình này rồi gắn vietsub xuất sang capcut", expect: "super-edit" },
+    { q: "tạo một video giới thiệu sản phẩm mới từ đầu bằng code hiệu ứng đẹp", expect: "super-video" },
+    { q: "viết bot telegram gắn n8n tự động báo cáo doanh thu mỗi sáng", expect: "super-auto" },
+    { q: "kiểm tra xem repo này có lộ api key hay lỗ hổng bảo mật nào không", expect: "super-sec" },
+    { q: "lên kế hoạch chiến dịch bán hàng tiktok shop và tính ltv cac quý tới", expect: "super-ceo" },
+    { q: "mổ file binary app này xem nó gọi endpoint api ẩn nào", expect: "super-rea" },
   ];
+
   const errs = [];
   for (const h of reg.hubs) {
     if (!fs.existsSync(path.join(PROJECTS_ROOT, h.repoDir))) errs.push(`Missing local repo dir: ${h.repoDir}`);
   }
   for (const p of probes) {
-    const out = routeTask(p.q);
-    if (out.primaryHub.id !== p.expect) errs.push(`Route probe "${p.q}" expected ${p.expect}, got ${out.primaryHub.id}`);
+    const out = routeTask(p.q, { run: false });
+    if (out.primaryHub.id !== p.expect) errs.push(`Route probe "${p.q}" expected ${p.expect}, got ${out.primaryHub.id} (score=${out.primaryHub.score}, matched=${out.primaryHub.matched.join(",")})`);
   }
+
+  const multi = routeTask("nâng cấp lại app T-Mix sửa giao diện bị đen thui và kiểm tra bảo mật luôn", { run: false });
+  const involved = new Set([multi.primaryHub.id, ...multi.chainHubs]);
+  const overlap = ["super-dev", "super-ui", "super-sec"].filter((x) => involved.has(x));
+  if (overlap.length < 2) {
+    errs.push(`Multi-intent probe expected >=2 hubs among super-dev/super-ui/super-sec, got ${[...involved].join(",")}`);
+  }
+
   const macrosPath = path.join(ROOT, "skills/super-os/companions/command-macros.md");
   if (!fs.existsSync(macrosPath) || fs.statSync(macrosPath).size < 100) {
     errs.push("Missing or empty skills/super-os/companions/command-macros.md");
@@ -456,7 +616,7 @@ function runSelfTest() {
     fs.rmSync(tmpPlist, { force: true });
   }
   if (errs.length) { console.error(errs.join("\n")); process.exit(1); }
-  console.log(`super-os self-test passed: 12 hubs verified, ${probes.length}/12 routing probes matched, daemon & LaunchAgent plist verified.`);
+  console.log(`super-os self-test passed: 12 hubs, 15 macros, ${probes.length}/${probes.length} routing probes + multi-intent resolver, daemon & LaunchAgent plist verified.`);
 }
 
 const isEntry = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname);
@@ -480,19 +640,32 @@ if (isEntry) {
     await cmdAuditAll(args.slice(1));
   } else if (cmd === "clean-dupes") {
     cmdCleanDupes(args.includes("--dry-run"));
-  } else if (cmd === "route") {
+  } else if (cmd === "route" || cmd === "plan" || cmd === "resolve") {
     const runSub = !args.includes("--no-run");
     const q = args.slice(1).filter((a) => !a.startsWith("-")).join(" ");
-    const out = routeTask(q, { run: runSub && !args.includes("--json") });
+    const out = routeTask(q, { run: runSub });
     if (args.includes("--json")) console.log(JSON.stringify(out, null, 2));
     else {
-      console.log(`=== super Route ===`);
-      console.log(`Primary Hub: /${out.primaryHub.id} (${out.primaryHub.category})`);
-      console.log(`Role:        ${out.primaryHub.role}`);
-      console.log(`Skill Entry: ${out.primaryHub.skillFile}`);
-      if (out.chainHubs.length) console.log(`Chain With:  ${out.chainHubs.map((x) => `/${x}`).join(", ")}`);
-      if (out.primaryHub.recommendCmd) console.log(`Recommend:   ${out.primaryHub.recommendCmd}`);
-      if (out.subRecommendOutput) console.log(`\n${out.subRecommendOutput.trim()}`);
+      console.log(`=== super Execution Blueprint ===`);
+      if (out.detectedMacro) {
+        console.log(`Detected Macro: ${out.detectedMacro.id} (${out.detectedMacro.title}) [${out.detectedMacro.matchType}]`);
+      }
+      console.log(`Primary Hub:    /${out.primaryHub.id} (${out.primaryHub.category})`);
+      console.log(`Role:           ${out.primaryHub.role}`);
+      if (out.chainHubs.length) console.log(`Chain Hubs:     ${out.chainHubs.map((x) => `/${x}`).join(" -> ")}`);
+      if (out.resolvedSkills.length) {
+        console.log(`\nExact Files To Load:`);
+        for (const rs of out.resolvedSkills) {
+          const archStr = rs.archetype ? ` (${rs.archetype.id})` : "";
+          console.log(`  [${rs.hubId}]${archStr}`);
+          for (const f of rs.readFirst) console.log(`    - ${f}`);
+          for (const e of rs.engineRefs) console.log(`    * ${e}`);
+        }
+      }
+      if (out.executionSteps.length) {
+        console.log(`\nOrdered Execution Steps:`);
+        for (const s of out.executionSteps) console.log(`  ${s}`);
+      }
     }
   } else {
     console.error(`Unknown command: ${cmd}. Run 'super --help'.`);

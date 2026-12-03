@@ -10,5 +10,5 @@ jobs:
       - run: |
           node --check scripts/super.mjs
           bash -n scripts/auto-sync-daemon.sh
-          node -e 'const fs=require("fs"); const r=JSON.parse(fs.readFileSync("registry.json","utf8")); if(r.hubs.length!==12) process.exit(1); console.log("registry.json ok:", r.hubs.length, "hubs");'
+          node -e 'const fs=require("fs"); const r=JSON.parse(fs.readFileSync("registry.json","utf8")); if(r.hubs.length!==12) process.exit(1); const m=JSON.parse(fs.readFileSync("skills/super-os/companions/macros.json","utf8")); if(m.macros.length!==15) process.exit(1); console.log("registry.json + macros.json ok:", r.hubs.length, "hubs,", m.macros.length, "macros");'
           test $(wc -c < skills/super-os/SKILL.md) -le 8192

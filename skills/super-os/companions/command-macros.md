@@ -1,61 +1,124 @@
-# super-os Built-in 1-Click Command Macros
+# super-os Built-in 1-Click & Natural-Language Macros (15 Workflows)
 
-Khi Trí gõ bất kỳ câu ngắn nào bên dưới trong AI Chat (`/super <macro> <target>`), agent PHẢI tự động đọc file này và chạy trọn vẹn đúng pipeline tương ứng — không cần Trí gõ lại từng bước.
+Trí không cần nhớ đúng từ khoá máy móc — chỉ cần gõ `/super <câu tiếng Việt tự nhiên>` hoặc bất kỳ cụm ngắn nào bên dưới, agent **luôn chạy `super route "<nguyên văn câu của Trí>"`** để:
+1. Nhận diện đúng macro/ý định (1 hoặc nhiều hub phối hợp).
+2. Tự gọi sub-recommender của các repo liên quan và trả về đúng `SKILL.md` / playbook / engine cần đọc.
+3. Thực thi trọn vẹn các bước mà không hỏi lại quy trình.
 
 ---
 
-## 1. `/super upgrade <app>` · `/super nâng cấp <app>`
-**Pipeline nâng cấp T-App 4 bước trọn gói:**
+## Nhóm 1 — App, Code, Giao diện & Bảo mật
+
+### 1. `/super upgrade <app>` · `/super nâng cấp <app>`
 - **Hub chain:** `super-dev` → `super-sec` → `super-ui` → `super-auto`
-1. **Inspect & Security Scan:** Chạy `super-dev-inspect <repo>` và `super-sec-audit <repo> --fix-hints` để chốt danh sách nợ kỹ thuật, secret/SAST findings và thiếu sót CI/lockfile.
-2. **T-App & UI Standards Check:** Đối chiếu chuẩn `super-dev` (Lane 5 SwiftUI / Swift 6 Concurrency hoặc Lane 6 Electron IPC) và `super-ui` (Tahoe 26 Liquid Glass, dark/light contrast, MenuBarExtra template icon).
-3. **Patch, Rebuild & Live Verify:** Sửa code, build lại app, chạy unit test và kiểm tra app đang chạy thật (`super-auto` Peekaboo UI capture cho macOS app hoặc Playwright/Chrome DevTools cho Web/Electron).
-4. **Report:** Trả bảng tóm tắt diff, kết quả build/test (`exit code`), trạng thái `super-sec-audit`, và danh sách đề xuất nâng cấp tiếp theo.
+- **Viết tự nhiên cũng hiểu:** `"nâng cấp lại app T-Mix cho xịn hơn"`, `"cải thiện app và rà lỗi bảo mật luôn"`
+1. Chạy `super-dev-inspect <repo>` + `super-sec-audit <repo> --fix-hints` để chốt nợ kỹ thuật và lỗ hổng.
+2. Đối chiếu chuẩn T-App (`super-dev` SwiftUI/Swift 6 hoặc Electron IPC) + `super-ui` (Tahoe 26 Liquid Glass, tương phản sáng/tối).
+3. Sửa code, rebuild, chạy unit test và test live UI qua `super-auto` (Peekaboo macOS / Playwright).
+4. Tổng kết diff, exit code build/test, trạng thái bảo mật và việc nâng cấp tiếp theo.
 
-## 2. `/super audit <app>` · `/super kiểm tra <app>`
-**Khám tổng thể chỉ đọc (không tự sửa code trừ khi Trí yêu cầu):**
-- **Hub chain:** `super-dev` + `super-sec` + `super-ui`
+### 2. `/super audit <app>` · `/super kiểm tra <app>`
+- **Hub chain:** `super-sec` → `super-dev` → `super-ui`
+- **Viết tự nhiên cũng hiểu:** `"kiểm tra xem repo này có lộ api key hay lỗ hổng bảo mật nào không"`, `"rà soát toàn bộ code app giúp tôi"`
 1. Chạy `super-dev-inspect <repo>` và `super-sec-audit <repo> --fix-hints`.
-2. Rà kiến trúc, Swift 6 concurrency / Electron IPC, memory leak, RLS/auth, và lỗ hổng UI/accessibility.
-3. Chốt báo cáo phân loại `CRITICAL / HIGH / MEDIUM` kèm đường dẫn `file:line` và phương án xử lý ưu tiên.
+2. Kiểm tra kiến trúc, concurrency, Supabase RLS/auth, và UI accessibility (chỉ đọc, không tự sửa).
+3. Xuất danh sách phân cấp `CRITICAL / HIGH / MEDIUM` kèm `file:line`.
 
-## 3. `/super ui <app>` · `/super giao diện <app>`
-**Chuẩn hoá giao diện & bộ nhận diện T-App:**
+### 3. `/super ui <app>` · `/super giao diện <app>`
 - **Hub chain:** `super-ui` → `super-visual` → `super-dev` → `super-auto`
-1. Dùng `super-ui-recommend` chọn hệ chuẩn (macOS Tahoe 26 Inset Workspace / Liquid Glass, Cupertino iOS, Linear hoặc Swiss Editorial).
-2. Dùng `super-visual` chỉnh App Icon / MenuBar template icon / SVG brand nếu cần.
-3. Áp token màu/spacing/dark-light theme vào code (`super-dev`) và chụp screenshot app chạy thật qua Peekaboo/Playwright (`super-auto`) để kiểm tra thị giác.
+- **Viết tự nhiên cũng hiểu:** `"app T-Mix trên thanh menu bar bị đen thui chỉnh lại giao diện cho rõ đẹp hơn"`
+1. Chọn design system chuẩn qua `super-ui-recommend` (Tahoe 26 Liquid Glass, Cupertino iOS, Linear, Swiss Editorial).
+2. Chỉnh App Icon / MenuBar template icon (`super-visual`) nếu cần.
+3. Áp token màu/contrast/spacing (`super-dev`) và chụp screenshot app chạy thật (`super-auto`) đối chiếu.
 
-## 4. `/super test <app>`
-**Kiểm thử runtime sống & E2E QA:**
-- **Hub chain:** `super-auto` + `super-dev`
-1. Chạy bộ unit/integration test hiện có của repo.
-2. Với macOS app đang mở: dùng `super-auto` (Lane 4 Peekaboo) thao tác UI, kiểm tra dark/light mode, layout tràn/tối đen, MenuBarExtra popover.
-3. Với Web/Electron app: dùng Playwright/Chrome DevTools kiểm tra console error, failed network requests, LCP và heap memory leak.
+### 4. `/super test <app>` · `/super kiểm thử <app>`
+- **Hub chain:** `super-auto` → `super-dev`
+- **Viết tự nhiên cũng hiểu:** `"test live xem app có lỗi console hay giao diện đang chạy bị hỏng không"`
+1. Chạy unit/integration tests có sẵn của repo.
+2. Với macOS app: dùng Peekaboo kiểm tra cửa sổ, MenuBarExtra, dark/light mode.
+3. Với Web/Electron: dùng Playwright / Chrome DevTools soi console, network và memory leak.
 
-## 5. `/super fix <app> <lỗi>` · `/super sửa <app> <lỗi>`
-**Truy vết nguyên nhân gốc và vá triệt để:**
+### 5. `/super fix <app> <lỗi>` · `/super sửa <app> <lỗi>`
 - **Hub chain:** `super-dev` → `super-auto`
-1. Theo quy trình `systematic-debugging` của `super-dev`: tái hiện lỗi trước, đọc log/crash report, tìm root cause trước khi đụng code.
-2. Viết patch tối thiểu đúng điểm gốc + thêm test hồi quy (`regression test`).
-3. Build lại và chạy kiểm tra thực tế lần cuối xác nhận lỗi đã hết hẳn.
+- **Viết tự nhiên cũng hiểu:** `"tối ưu lại app T-App chạy đang bị lag với kiểm tra xem có rò rỉ bộ nhớ không"`
+1. Tái hiện lỗi, đọc log/crash trace tìm root cause (`systematic-debugging`).
+2. Vá tối thiểu đúng điểm gốc và viết regression test.
+3. Build lại và test live xác nhận hết lỗi.
 
-## 6. `/super ship <app>` · `/super release <app>`
-**Cổng kiểm tra trước khi phát hành / phát tán build:**
+### 6. `/super build <mô tả>` · `/super xây <mô tả>`
+- **Hub chain:** `super-dev` → `super-ui` → `super-sec`
+- **Viết tự nhiên cũng hiểu:** `"làm web mới quản lý kho"`, `"tạo app mới trên macOS"`, `"viết tool CLI sync dữ liệu"`
+1. Chốt stack & kiến trúc qua `super-dev-recommend` + `super-ui-recommend`.
+2. Code hoàn chỉnh, viết test và áp UI sạch (`super-ui`).
+3. Quét `super-sec-audit` + verify build/test sạch.
+
+### 7. `/super ship <app>` · `/super release <app>`
 - **Hub chain:** `super-sec` → `super-dev` → `super-office` → `super-auto`
-1. Chạy `super-sec-audit <repo> --fail-on-high` (bắt buộc `CRITICAL=0, HIGH=0`).
-2. Kiểm tra release build, `codesign` / notarization (macOS/DMG), environment variables và rollback plan (`super-dev`).
-3. Soạn changelog / release notes sạch (`super-office`) và chạy smoke test bản release.
+- **Viết tự nhiên cũng hiểu:** `"đóng gói release xuất dmg ký mã rồi deploy production"`
+1. Chạy `super-sec-audit <repo> --fail-on-high` (`CRITICAL=0, HIGH=0`).
+2. Kiểm tra release build, `codesign`/notarize, env vars (`super-dev`).
+3. Viết changelog/release notes (`super-office`) và smoke test bản release (`super-auto`).
 
-## 7. `/super launch <sản phẩm>` · `/super ra mắt <sản phẩm>`
-**Chuỗi triển khai Go-To-Market đa kênh:**
-- **Hub chain:** `super-crawl` → `super-ceo` → `super-office` → `super-visual` → `super-edit` / `super-video`
-1. Cào dữ liệu đối thủ & insight thị trường (`super-crawl`).
-2. Chốt positioning, pricing/unit economics, chiến dịch & content calendar (`super-ceo`).
-3. Chuẩn bị deck/hợp đồng/brief (`super-office`), key visual & thumbnail (`super-visual`), và video launch (`super-edit` / `super-video`).
+---
 
-## 8. `/super research <chủ đề>` · `/super nghiên cứu <chủ đề>`
-**Thu thập dữ liệu & tổng hợp kỹ thuật/thị trường có nguồn kiểm chứng:**
-- **Hub chain:** `super-crawl` + (`super-ceo` / `super-dev` / `super-rea`)
-1. Cào trực tiếp nguồn web, docs, mạng xã hội qua `super-crawl` hoặc đọc mã nguồn/binary bằng `super-dev` / `super-rea`.
-2. Tổng hợp số liệu, so sánh phương án rõ ràng và gắn nhãn `[VERIFIED]` / `[LIKELY]` / `[GUESS]` cho từng kết luận quan trọng.
+## Nhóm 2 — Tự động hoá, Văn phòng & Thiết kế
+
+### 8. `/super auto <tác vụ>` · `/super tự động hóa <tác vụ>`
+- **Hub chain:** `super-auto` → `super-dev`
+- **Viết tự nhiên cũng hiểu:** `"viết bot telegram gắn n8n tự động báo cáo doanh thu mỗi sáng"`, `"tạo mcp server"`
+1. Route qua `super-auto-recommend` và sinh khung bằng `super-auto-scaffold` nếu phù hợp.
+2. Nối trigger, retry, xử lý lỗi và tách secrets an toàn.
+3. Test chạy thử cục bộ / webhook / `launchd`.
+
+### 9. `/super doc <tài liệu>` · `/super tài liệu <tài liệu>`
+- **Hub chain:** `super-office` → `super-ceo`
+- **Viết tự nhiên cũng hiểu:** `"soạn giúp tôi hợp đồng cộng tác viên chuẩn luật Việt Nam và file excel tính hoa hồng"`
+1. Route chuẩn tài liệu qua `super-office-recommend`.
+2. Sinh `.docx` (NĐ 30/2020, hợp đồng), `.xlsx` (công thức đầy đủ), `.pptx` hoặc OCR sạch.
+3. Kiểm tra công thức, điều khoản pháp lý và bố cục trước khi bàn giao.
+
+### 10. `/super design <asset>` · `/super thiết kế <asset>`
+- **Hub chain:** `super-visual` → `super-ui`
+- **Viết tự nhiên cũng hiểu:** `"làm app icon mới"`, `"vẽ sơ đồ kiến trúc hệ thống"`, `"làm thumbnail YouTube"`
+1. Chọn preset qua `super-visual-recommend`.
+2. Tạo SVG / D2 / Mermaid / `.iconset` / ảnh sản phẩm hoặc bản in CMYK đúng chuẩn kích thước.
+3. Đồng bộ palette với `super-ui` nếu asset gắn vào app.
+
+---
+
+## Nhóm 3 — Video, Kinh doanh, Dữ liệu & Dịch ngược
+
+### 11. `/super video <ý tưởng>` · `/super tạo video <ý tưởng>`
+- **Hub chain:** `super-video` → `super-visual` → `super-edit`
+- **Viết tự nhiên cũng hiểu:** `"tạo một video giới thiệu sản phẩm mới từ đầu bằng code hiệu ứng đẹp"`
+1. Chọn engine trong `super-video` (HyperFrames, Muse, Remotion, Veo/Flow, Manim).
+2. Chuẩn bị visual assets (`super-visual`) và render timeline.
+3. Chuyển sang `super-edit` nếu cần cân LUFS audio hoặc burn phụ đề.
+
+### 12. `/super edit <video>` · `/super cắt video <video>`
+- **Hub chain:** `super-edit` → `super-visual`
+- **Viết tự nhiên cũng hiểu:** `"cắt bỏ đoạn im lặng trong video quay màn hình này rồi gắn vietsub xuất sang capcut"`
+1. Soi file gốc bằng `super-edit-probe` và chọn preset qua `super-edit-recommend`.
+2. Xử lý jump-cut khoảng lặng, phụ đề `.ass` tiếng Việt, chuẩn âm lượng LUFS hoặc xuất CapCut/FCPXML.
+3. Kiểm tra đồng bộ audio/hình ảnh sau xuất.
+
+### 13. `/super launch <sản phẩm>` · `/super ra mắt <sản phẩm>`
+- **Hub chain:** `super-ceo` → `super-crawl` → `super-office` → `super-visual` → `super-edit`
+- **Viết tự nhiên cũng hiểu:** `"lên kế hoạch chiến dịch bán hàng tiktok shop và tính ltv cac quý tới"`
+1. Gọi `super-ceo-recommend` (và `super-crawl` soi đối thủ nếu cần).
+2. Tính unit economics / OKR / sprint (`super-ceo-calc`, `super-ceo-sprint`).
+3. Phối hợp `super-office` (deck/báo giá), `super-visual` (ảnh) và `super-edit`/`super-video`.
+
+### 14. `/super research <chủ đề>` · `/super nghiên cứu <chủ đề>`
+- **Hub chain:** `super-crawl` → `super-ceo`
+- **Viết tự nhiên cũng hiểu:** `"cào hết comment trên tiktok đối thủ để phân tích thị trường"`
+1. Thu thập dữ liệu không cần login trên đa nền tảng qua `super-crawl`.
+2. Gom nhóm insight, phân tích số liệu (`super-ceo`).
+3. Báo cáo kèm trích nguồn và gắn nhãn `[VERIFIED]` / `[LIKELY]` / `[GUESS]`.
+
+### 15. `/super re <binary>` · `/super dịch ngược <binary>`
+- **Hub chain:** `super-rea` → `super-sec`
+- **Viết tự nhiên cũng hiểu:** `"mổ file binary app này xem nó gọi endpoint api ẩn nào"`, `"unpack asar"`
+1. Phân tích cấu trúc binary / Mach-O / ASAR / APK / JS bundle qua `super-rea`.
+2. Lần vết API ẩn, cơ chế auth hoặc symbol quan trọng.
+3. Bàn giao lỗ hổng phát hiện được sang `super-sec` để xử lý hardening.

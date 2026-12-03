@@ -11,7 +11,7 @@
       "doctorScript": "scripts/doctor.sh",
       "updateScript": "scripts/update.sh",
       "role": "Unified Control Plane, 1-click CLI (super), and Master Router (/super) across all 12 hubs.",
-      "keywords": ["super status", "quan tri super", "dong bo tat ca", "cheatsheet", "hub nao", "route"],
+      "keywords": ["super status", "quan tri super", "dong bo tat ca", "cheatsheet", "hub nao", "route", "super schedule", "super macros"],
       "chainWith": []
     },
     {
@@ -23,7 +23,7 @@
       "doctorScript": "scripts/doctor.sh",
       "updateScript": "scripts/update.sh",
       "role": "CEO Governance, Strategy, OKR/KPI, CFO Unit Econ/Fundraising, Sales, Growth Marketing, SEO/GEO, ASO & Social OS.",
-      "keywords": ["ceo", "kinh doanh", "marketing", "social", "tiktok shop", "shopee", "zalo oa", "koc", "okr", "kpi", "cfo", "ltv", "cac", "goi von", "pitch", "sales", "b2b", "seo", "geo", "aso", "chien luoc", "quang cao", "hook"],
+      "keywords": ["ceo", "kinh doanh", "marketing", "social", "tiktok shop", "shopee", "zalo oa", "koc", "okr", "kpi", "cfo", "ltv", "cac", "ltv cac", "goi von", "pitch", "sales", "b2b", "seo", "geo", "aso", "chien luoc", "chien dich", "ban hang", "ke hoach ban hang", "quang cao", "hook"],
       "chainWith": ["super-crawl", "super-office", "super-visual", "super-edit"]
     },
     {
@@ -35,7 +35,7 @@
       "doctorScript": "scripts/doctor.sh",
       "updateScript": "scripts/update.sh",
       "role": "Word (.docx), VN Nghị định 30 & Contracts, Excel P&L, PDF/OCR (Docling), Google Workspace CLI & Minimalist Slides.",
-      "keywords": ["cong van", "nghi dinh 30", "hop dong", "nda", "phap ly", "docx", "word", "excel", "xlsx", "bang tinh", "pptx", "powerpoint", "slide", "thuyet trinh", "pdf", "ocr", "google sheets", "gmail", "bao gia"],
+      "keywords": ["cong van", "nghi dinh 30", "hop dong", "soan hop dong", "luat viet nam", "nda", "phap ly", "docx", "word", "excel", "xlsx", "bang tinh", "tinh hoa hong", "pptx", "powerpoint", "slide", "thuyet trinh", "pdf", "ocr", "google sheets", "gmail", "bao gia"],
       "chainWith": ["super-ceo", "super-visual"]
     },
     {
@@ -47,7 +47,7 @@
       "doctorScript": "scripts/doctor.sh",
       "updateScript": "scripts/update.sh",
       "role": "Full-Stack Web (Next.js/Vercel), Backend API/Postgres/Supabase, Cloudflare Workers/DO, SwiftUI/macOS T-Apps, Electron, TDD & Debug.",
-      "keywords": ["code", "lap trinh", "nextjs", "react", "fastapi", "backend", "api", "postgres", "supabase", "cloudflare", "workers", "swift", "swiftui", "macos", "t-app", "electron", "tdd", "debug", "fix bug", "refactor", "git", "ci/cd"],
+      "keywords": ["lap trinh", "nextjs", "react", "fastapi", "backend", "postgres", "supabase", "cloudflare", "workers", "swift", "swiftui", "macos", "t-app", "electron", "tdd", "debug", "fix bug", "sua loi", "bi lag", "bi crash", "treo app", "ro ri bo nho", "toi uu lai", "nang cap", "refactor", "git", "ci/cd"],
       "chainWith": ["super-ui", "super-sec", "super-auto"]
     },
     {
@@ -59,7 +59,7 @@
       "doctorScript": "scripts/doctor.sh",
       "updateScript": "scripts/update.sh",
       "role": "MCP Servers, Skill Creation, Playwright/Browser-Use, Chrome DevTools, n8n Workflow Bots & macOS Peekaboo Automation.",
-      "keywords": ["automation", "tu dong hoa", "n8n", "mcp", "mcp server", "playwright", "chrome devtools", "browser-use", "peekaboo", "bot", "telegram bot", "webhook", "launchd", "cron", "agent sdk"],
+      "keywords": ["automation", "tu dong hoa", "tu dong bao cao", "n8n", "mcp", "mcp server", "playwright", "chrome devtools", "browser-use", "peekaboo", "bot", "viet bot", "bot telegram", "telegram", "webhook", "launchd", "cron", "agent sdk"],
       "chainWith": ["super-dev", "super-crawl"]
     },
     {
@@ -71,7 +71,7 @@
       "doctorScript": "scripts/doctor.sh",
       "updateScript": "scripts/update.sh",
       "role": "Static SAST & Secret Audit (super-sec-audit), OWASP/API/Auth RLS Hardening, AI/LLM Security & Authorized Pentesting.",
-      "keywords": ["security", "bao mat", "audit code", "ro ri key", "secret", "sast", "pentest", "red team", "owasp", "lo hong", "rls", "prompt injection", "kali", "incident"],
+      "keywords": ["security", "bao mat", "audit code", "ro ri key", "lo api key", "api key", "secret", "sast", "pentest", "red team", "owasp", "lo hong", "rls", "prompt injection", "kali", "incident"],
       "chainWith": ["super-dev", "super-rea"]
     },
     {
@@ -83,7 +83,7 @@
       "doctorScript": "scripts/doctor.sh",
       "updateScript": "scripts/update.sh",
       "role": "Minimalist UI/UX for iOS 26, macOS Tahoe 26 & Web: Apple Liquid Glass, Inset Workspace, Linear Dark, Swiss Editorial & HIG.",
-      "keywords": ["ui", "ux", "giao dien", "liquid glass", "tahoe", "design system", "frontend ui", "dashboard ui", "landing page ui", "ios ui", "swiftui design"],
+      "keywords": ["ui", "ux", "giao dien", "bi den thui", "den thui", "toi den", "chinh lai giao dien", "menu bar", "liquid glass", "tahoe", "design system", "frontend ui", "dashboard ui", "landing page ui", "ios ui", "swiftui design"],
       "chainWith": ["super-dev", "super-visual"]
     },
     {
@@ -107,7 +107,7 @@
       "doctorScript": "scripts/doctor.sh",
       "updateScript": "scripts/update.sh",
       "role": "From-Scratch Video Creation: HyperFrames HTML/GSAP, Muse Code-to-Video, Remotion, Veo 3.1/Google Flow & Manim Math.",
-      "keywords": ["tao video moi", "sinh video", "remotion", "hyperframes", "manim", "veo", "motion graphics tu dau", "video intro", "code to video"],
+      "keywords": ["tao video", "tao video moi", "sinh video", "video gioi thieu", "remotion", "hyperframes", "manim", "veo", "motion graphics", "video intro", "code to video"],
       "chainWith": ["super-edit", "super-visual"]
     },
     {
@@ -119,7 +119,7 @@
       "doctorScript": "scripts/doctor.sh",
       "updateScript": "scripts/update.sh",
       "role": "Source-First Video Post-Production: probe raw footage, auto-cut silence, viral Shorts, VN .ass subs, LUFS master, CapCut/FCPXML.",
-      "keywords": ["edit video", "sua video", "cat video", "khoang lang", "phu de", "vietsub", "capcut", "fcpxml", "resolve", "lufs", "quay man hinh", "b-roll", "montage", "tiktok cut"],
+      "keywords": ["edit video", "sua video", "cat video", "cat khoang lang", "khoang lang", "doan im lang", "phu de", "vietsub", "gan vietsub", "capcut", "fcpxml", "resolve", "lufs", "quay man hinh", "b-roll", "montage", "tiktok cut"],
       "chainWith": ["super-video", "super-visual"]
     },
     {
@@ -131,7 +131,7 @@
       "doctorScript": "scripts/doctor.sh",
       "updateScript": "scripts/update.sh",
       "role": "Zero-Login 26-Platform Social/Web Intelligence (TikTok, FB, X, Threads, IG, LinkedIn, Reddit, comments, OSINT & /llms.txt).",
-      "keywords": ["crawl", "cao du lieu", "scrape", "osint", "lay comment", "soi kenh", "tiktok data", "threads", "x.com", "r.jina.ai", "llms.txt", "tim kiem da nguon"],
+      "keywords": ["crawl", "cao du lieu", "cao comment", "cao het comment", "scrape", "osint", "lay comment", "soi kenh", "doi thu", "phan tich thi truong", "tiktok data", "threads", "x.com", "r.jina.ai", "llms.txt", "tim kiem da nguon"],
       "chainWith": ["super-ceo", "super-auto"]
     },
     {
@@ -143,7 +143,7 @@
       "doctorScript": "scripts/doctor.sh",
       "updateScript": "scripts/update.sh",
       "role": "Reverse Engineering: Native Mach-O/ELF/PE, Electron ASAR, Web JS Bundles, Mobile APK/IPA, Game Memory & Protocol Forensics.",
-      "keywords": ["reverse engineer", "dich nguoc", "rea", "decompile", "ghidra", "frida", "mach-o", "apk", "asar", "unminif", "unpack", "binary"],
+      "keywords": ["reverse engineer", "dich nguoc", "rea", "decompile", "ghidra", "frida", "mach-o", "apk", "asar", "unminify", "unpack", "binary", "mo file", "api an", "endpoint api"],
       "chainWith": ["super-sec", "super-dev"]
     }
   ]

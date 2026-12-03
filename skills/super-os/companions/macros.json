@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "macros": [
+    {
+      "id": "upgrade",
+      "shortCmd": "/super upgrade <app> · /super nâng cấp <app>",
+      "title": "4-Step T-App / Codebase Upgrade Pipeline",
+      "primaryHub": "super-dev",
+      "chainHubs": ["super-sec", "super-ui", "super-auto"],
+      "exactTriggers": ["upgrade", "nang cap", "cai thien app", "len doi"],
+      "prosePatterns": ["nang cap app", "nang cap lai app", "cai thien app", "len doi app", "nang cap he thong"],
+      "steps": [
+        "1. Run `super-dev-inspect <repo>` + `super-sec-audit <repo> --fix-hints` to baseline stack, hygiene, and security debt.",
+        "2. Audit against T-App & UI standards (`super-dev` SwiftUI/Swift 6 or Electron IPC + `super-ui` Tahoe 26 Liquid Glass & contrast).",
+        "3. Apply code fixes, rebuild, run unit tests, and verify live running UI via `super-auto` (Peekaboo macOS / Playwright).",
+        "4. Deliver concise summary of diff, build/test exit codes, security audit status, and next upgrade items."
+      ]
+    },
+    {
+      "id": "audit",
+      "shortCmd": "/super audit <app> · /super kiểm tra <app>",
+      "title": "Read-Only Security, SAST, Concurrency & Health Audit",
+      "primaryHub": "super-sec",
+      "chainHubs": ["super-dev", "super-ui"],
+      "exactTriggers": ["audit", "kiem tra", "ra soat", "soi loi"],
+      "prosePatterns": ["quet bao mat", "soi lo hong", "lo api key", "kiem tra bao mat", "kiem tra lo hong", "audit bao mat", "ro ri secret"],
+      "steps": [
+        "1. Run `super-dev-inspect <repo>` and `super-sec-audit <repo> --fix-hints`.",
+        "2. Inspect architecture, Swift 6 concurrency / Electron IPC, RLS/auth policies, and UI accessibility without mutating code.",
+        "3. Output prioritized findings (`CRITICAL` / `HIGH` / `MEDIUM`) with exact `file:line` and remediation steps."
+      ]
+    },
+    {
+      "id": "ui",
+      "shortCmd": "/super ui <app> · /super giao diện <app>",
+      "title": "UI/UX Polish, Tahoe Liquid Glass & Icon Harmonization",
+      "primaryHub": "super-ui",
+      "chainHubs": ["super-visual", "super-dev", "super-auto"],
+      "exactTriggers": ["ui", "giao dien"],
+      "prosePatterns": ["giao dien", "bi den thui", "toi den", "lech mau", "chinh lai giao dien", "chuan liquid glass", "tahoe 26", "menu bar bi"],
+      "steps": [
+        "1. Select the matching design system (`super-ui-recommend`: Tahoe 26 Inset Workspace / Liquid Glass, Cupertino iOS, Linear, or Swiss Editorial).",
+        "2. Refine app icon / MenuBar template icon / SVG assets (`super-visual`) if needed.",
+        "3. Apply UI tokens, dark/light contrast, and spacing in code (`super-dev`), then verify visually via live screenshot (`super-auto`)."
+      ]
+    },
+    {
+      "id": "test",
+      "shortCmd": "/super test <app> · /super kiểm thử <app>",
+      "title": "Live Runtime & E2E QA Verification",
+      "primaryHub": "super-auto",
+      "chainHubs": ["super-dev"],
+      "exactTriggers": ["test", "kiem thu", "qa"],
+      "prosePatterns": ["test live", "chup man hinh app", "check loi console", "kiem thu app", "test giao dien dang chay"],
+      "steps": [
+        "1. Execute existing unit and integration tests cleanly (`super-dev`).",
+        "2. For running macOS apps: use `super-auto` (Lane 4 Peekaboo) to inspect windows, MenuBarExtra, dark/light contrast.",
+        "3. For Web/Electron: run Playwright / Chrome DevTools to check console errors, network failures, and heap leaks."
+      ]
+    },
+    {
+      "id": "fix",
+      "shortCmd": "/super fix <app> <lỗi> · /super sửa <app> <lỗi>",
+      "title": "Systematic Root-Cause Debugging & Performance Fix",
+      "primaryHub": "super-dev",
+      "chainHubs": ["super-auto"],
+      "exactTriggers": ["fix", "sua", "debug", "sua loi"],
+      "prosePatterns": ["bi crash", "bi lag", "treo app", "loi build", "ro ri bo nho", "sua loi", "toi uu lai app", "khac phuc loi"],
+      "steps": [
+        "1. Reproduce the failure and inspect logs/crash traces to isolate root cause (`systematic-debugging` in `super-dev`).",
+        "2. Apply the minimal clean fix at the root and add a deterministic regression test.",
+        "3. Rebuild and re-verify live execution (`super-auto`) to confirm zero regressions."
+      ]
+    },
+    {
+      "id": "build",
+      "shortCmd": "/super build <mô tả> · /super xây <mô tả>",
+      "title": "New Feature / App / Web Architecture & Implementation",
+      "primaryHub": "super-dev",
+      "chainHubs": ["super-ui", "super-sec"],
+      "exactTriggers": ["build", "xay", "tao app", "lam web"],
+      "prosePatterns": ["tao app moi", "lam web moi", "viet tool", "code tinh nang moi", "xay dung tinh nang", "khoi tao du an"],
+      "steps": [
+        "1. Route architecture & framework stack via `super-dev-recommend` and `super-ui-recommend`.",
+        "2. Implement clean modular code with tests (`super-dev`) and Apple/Linear UI polish (`super-ui`).",
+        "3. Run `super-sec-audit` + full build/test verification before handoff."
+      ]
+    },
+    {
+      "id": "ship",
+      "shortCmd": "/super ship <app> · /super release <app>",
+      "title": "Pre-Release Security, Codesign, Packaging & Ship Gate",
+      "primaryHub": "super-sec",
+      "chainHubs": ["super-dev", "super-office", "super-auto"],
+      "exactTriggers": ["ship", "release", "phat hanh", "dong goi"],
+      "prosePatterns": ["xuat dmg", "deploy production", "ky ma", "dong goi release", "phat hanh phien ban", "notarize"],
+      "steps": [
+        "1. Run `super-sec-audit <repo> --fail-on-high` (`CRITICAL=0, HIGH=0` required).",
+        "2. Verify release build, macOS codesign/notarization or deploy env vars (`super-dev`).",
+        "3. Draft crisp changelog/release notes (`super-office`) and run final release smoke test (`super-auto`)."
+      ]
+    },
+    {
+      "id": "auto",
+      "shortCmd": "/super auto <tác vụ> · /super tự động hóa <tác vụ>",
+      "title": "Bots, MCP Servers, n8n Workflows & macOS Scheduling",
+      "primaryHub": "super-auto",
+      "chainHubs": ["super-dev"],
+      "exactTriggers": ["auto", "tu dong hoa", "bot", "workflow"],
+      "prosePatterns": ["tu dong hoa", "viet bot", "workflow n8n", "mcp server", "lich chay tu dong", "bot telegram", "tu dong bao cao"],
+      "steps": [
+        "1. Route with `super-auto-recommend --query \"<goal>\"` and scaffold starter structure via `super-auto-scaffold` when applicable.",
+        "2. Wire deterministic triggers, retries, error handling, and secret isolation (`super-auto`).",
+        "3. Verify end-to-end execution locally or via `launchd`/webhook test."
+      ]
+    },
+    {
+      "id": "doc",
+      "shortCmd": "/super doc <tài liệu> · /super tài liệu <tài liệu>",
+      "title": "VN Legal Contracts, NĐ 30 Docs, Excel P&L, Slides & OCR",
+      "primaryHub": "super-office",
+      "chainHubs": ["super-ceo"],
+      "exactTriggers": ["doc", "tai lieu", "soan", "hop dong", "excel", "slide"],
+      "prosePatterns": ["soan cong van", "viet hop dong", "soan giup toi hop dong", "lam bao gia", "file excel", "lam slide", "ocr tai lieu", "bang tinh hoa hong", "chuan luat viet nam"],
+      "steps": [
+        "1. Route document format & VN/business preset with `super-office-recommend --query \"<goal>\"`.",
+        "2. Generate complete `.docx`, `.xlsx`, `.pptx`, or OCR output matching NĐ 30/2020 or minimalist executive layout.",
+        "3. Verify formulas, typography, legal clauses, and rendered pages before handoff."
+      ]
+    },
+    {
+      "id": "design",
+      "shortCmd": "/super design <asset> · /super thiết kế <asset>",
+      "title": "App Icons, Diagrams, SVG Identity, Product Photos & Print",
+      "primaryHub": "super-visual",
+      "chainHubs": ["super-ui"],
+      "exactTriggers": ["design", "thiet ke", "icon", "diagram", "so do"],
+      "prosePatterns": ["lam app icon", "ve so do", "thiet ke logo", "anh san pham", "lam thumbnail", "thiet ke poster", "xuat cmyk"],
+      "steps": [
+        "1. Match visual medium and preset via `super-visual-recommend --query \"<goal>\"`.",
+        "2. Generate crisp vector SVG / D2 / Mermaid / `.iconset` / CMYK-ready output with exact dimensions.",
+        "3. Cross-check alignment against `super-ui` brand/theme tokens if targeted at an app."
+      ]
+    },
+    {
+      "id": "video",
+      "shortCmd": "/super video <ý tưởng> · /super tạo video <ý tưởng>",
+      "title": "Code-First & Generative Video Creation from Scratch",
+      "primaryHub": "super-video",
+      "chainHubs": ["super-visual", "super-edit"],
+      "exactTriggers": ["video", "tao video", "sinh video"],
+      "prosePatterns": ["tao mot video", "tao video gioi thieu", "sinh video", "video tu dau", "motion graphics", "remotion", "hyperframes"],
+      "steps": [
+        "1. Open `super-video` SKILL.md and pick engine: HyperFrames HTML/GSAP, Muse, Remotion, Veo/Flow, or Manim.",
+        "2. Prepare visual assets/frames (`super-visual`) and render scene timings cleanly.",
+        "3. Optionally pass finished render to `super-edit` for final LUFS audio mastering or subtitle burn-in."
+      ]
+    },
+    {
+      "id": "edit",
+      "shortCmd": "/super edit <video> · /super cắt video <video>",
+      "title": "Source-First Video Post-Production, Silence Cut & Vietsub",
+      "primaryHub": "super-edit",
+      "chainHubs": ["super-visual"],
+      "exactTriggers": ["edit", "edit video", "cat video", "vietsub"],
+      "prosePatterns": ["edit video", "chinh sua video", "cat bo doan im lang", "cat khoang lang", "doan im lang", "gan vietsub", "them phu de", "xuat sang capcut"],
+      "steps": [
+        "1. Probe raw source media first with `super-edit-probe <file>` and route via `super-edit-recommend`.",
+        "2. Run jump-cut silence removal, `.ass` Vietnamese captions, LUFS normalization, or CapCut/FCPXML timeline export.",
+        "3. Verify output duration, sync, loudness, and render frames."
+      ]
+    },
+    {
+      "id": "launch",
+      "shortCmd": "/super launch <sản phẩm> · /super ra mắt <sản phẩm>",
+      "title": "Go-To-Market, Growth Strategy, Unit Economics & Campaign",
+      "primaryHub": "super-ceo",
+      "chainHubs": ["super-crawl", "super-office", "super-visual", "super-edit"],
+      "exactTriggers": ["launch", "ra mat", "chien luoc", "marketing"],
+      "prosePatterns": ["ke hoach ban hang", "chien dich marketing", "chien luoc tiktok shop", "tinh ltv cac", "ke hoach chien dich", "mo hinh tai chinh", "goi von"],
+      "steps": [
+        "1. Route growth/CFO playbook via `super-ceo-recommend --query \"<goal>\"` and pull competitor signals via `super-crawl` if needed.",
+        "2. Calculate unit economics / sprint plan (`super-ceo-calc`, `super-ceo-sprint`) and GTM roadmap.",
+        "3. Produce supporting docs (`super-office`), key visuals (`super-visual`), and launch videos (`super-edit`/`super-video`)."
+      ]
+    },
+    {
+      "id": "research",
+      "shortCmd": "/super research <chủ đề> · /super nghiên cứu <chủ đề>",
+      "title": "Multi-Platform Crawl, Comment Extraction & Market Intel",
+      "primaryHub": "super-crawl",
+      "chainHubs": ["super-ceo"],
+      "exactTriggers": ["research", "nghien cuu", "crawl", "cao du lieu"],
+      "prosePatterns": ["cao het comment", "cao comment", "lay comment doi thu", "soi kenh tiktok", "phan tich thi truong", "cao du lieu", "osint"],
+      "steps": [
+        "1. Run zero-login extraction across target web/social platforms via `super-crawl` (`super_crawl_*` tools or scripts).",
+        "2. Deduplicate, cluster sentiment/objections/trends, and validate metrics (`super-ceo` for market framing).",
+        "3. Deliver cited report tagging claims `[VERIFIED]` / `[LIKELY]` / `[GUESS]`."
+      ]
+    },
+    {
+      "id": "re",
+      "shortCmd": "/super re <binary> · /super dịch ngược <binary>",
+      "title": "Binary, APK/IPA, ASAR & JS Bundle Reverse Engineering",
+      "primaryHub": "super-rea",
+      "chainHubs": ["super-sec"],
+      "exactTriggers": ["re", "dich nguoc", "unpack", "decompile"],
+      "prosePatterns": ["mo file binary", "dich nguoc", "unpack asar", "phan tich apk", "soi binary", "endpoint api an", "frida hook"],
+      "steps": [
+        "1. Inspect binary/archive/bundle architecture via `super-rea` (`rea` MCP tools / Mach-O / ASAR / APK / JS sourcemap analysis).",
+        "2. Trace symbols, hidden API endpoints, auth tokens, or native UI hooks cleanly.",
+        "3. Hand security vulnerabilities or credential exposures to `super-sec` for hardening/remediation."
+      ]
+    }
+  ]
+}
