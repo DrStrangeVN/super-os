@@ -4,16 +4,16 @@
     {
       "id": "upgrade",
       "shortCmd": "/super upgrade <app> · /super nâng cấp <app>",
-      "title": "4-Step T-App / Codebase Upgrade Pipeline",
+      "title": "Competitor-Driven App Upgrade, Feature Proposal & Implementation Pipeline",
       "primaryHub": "super-dev",
-      "chainHubs": ["super-sec", "super-ui", "super-auto"],
+      "chainHubs": ["super-crawl", "super-ceo", "super-rea", "super-ui", "super-sec", "super-auto"],
       "exactTriggers": ["upgrade", "nang cap", "cai thien app", "len doi"],
-      "prosePatterns": ["nang cap app", "nang cap lai app", "cai thien app", "len doi app", "nang cap he thong"],
+      "prosePatterns": ["nang cap app", "nang cap lai app", "cai thien app", "len doi app", "nang cap he thong", "bo sung tinh nang", "so sanh doi thu"],
       "steps": [
-        "1. Run `super-dev-inspect <repo>` + `super-sec-audit <repo> --fix-hints` to baseline stack, hygiene, and security debt.",
-        "2. Audit against T-App & UI standards (`super-dev` SwiftUI/Swift 6 or Electron IPC + `super-ui` Tahoe 26 Liquid Glass & contrast).",
-        "3. Apply code fixes, rebuild, run unit tests, and verify live running UI via `super-auto` (Peekaboo macOS / Playwright).",
-        "4. Deliver concise summary of diff, build/test exit codes, security audit status, and next upgrade items."
+        "1. Baseline Current App (`super-dev` + `super-sec`): Run `super-dev-inspect <repo>` + `super-sec-audit <repo> --fix-hints` to baseline stack, architecture, UI/T-App debt, and security posture.",
+        "2. Live Competitor Scan & Review Mining (`super-crawl` + `super-ceo` + `super-rea`): Scan top competitors' live features, pricing, and changelogs via `super-crawl`; mine real user complaints & missing features (App Store RSS, GitHub, Reddit, HN, Product Hunt) via `super-rea` (`replica-entrepreneur` / `replica-recon`); synthesize a Feature Parity + Gap Matrix via `super-ceo` (`competitor-market-intel`).",
+        "3. Auto-Propose & Implement Upgrades (`super-dev` + `super-ui`): Propose top evidence-backed feature additions and UX differentiators, then implement them immediately alongside concurrency, performance, security, and Tahoe 26 Liquid Glass / HIG UI improvements.",
+        "4. Build, Live Verify & Compare (`super-auto` + `super-sec`): Build, run unit/E2E tests, verify live running UI via `super-auto` (Peekaboo macOS / Playwright), re-run `super-sec-audit`, and deliver a Before vs. After + Competitor Parity report."
       ]
     },
     {

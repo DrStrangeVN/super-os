@@ -21,7 +21,7 @@ super route "<nguyên văn câu yêu cầu của Trí>"
 
 | Short Trigger | Natural Vietnamese Examples | Primary → Chain Hubs |
 |---|---|---|
-| `upgrade` · `nâng cấp` | "nâng cấp app T-Mix", "cải thiện app" | `super-dev` → `super-sec`, `super-ui`, `super-auto` |
+| `upgrade` · `nâng cấp` | "nâng cấp app T-Mix", "cải thiện app & soi đối thủ" | `super-dev` → `super-crawl`, `super-ceo`, `super-rea`, `super-ui`, `super-sec`, `super-auto` |
 | `audit` · `kiểm tra` | "kiểm tra lộ api key hay lỗ hổng bảo mật" | `super-sec` → `super-dev`, `super-ui` |
 | `ui` · `giao diện` | "menu bar bị đen thui chỉnh lại giao diện" | `super-ui` → `super-visual`, `super-dev`, `super-auto` |
 | `test` · `kiểm thử` | "test live app đang chạy / lỗi console" | `super-auto` → `super-dev` |

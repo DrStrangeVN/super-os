@@ -103,7 +103,7 @@
       "category": "Generative Video",
       "repoDir": "super-video",
       "skillName": "super-video",
-      "recommendBin": null,
+      "recommendBin": "super-video-recommend",
       "doctorScript": "scripts/doctor.sh",
       "updateScript": "scripts/update.sh",
       "role": "From-Scratch Video Creation: HyperFrames HTML/GSAP, Muse Code-to-Video, Remotion, Veo 3.1/Google Flow & Manim Math.",
@@ -127,11 +127,11 @@
       "category": "Social & Web Intel",
       "repoDir": "super-crawl",
       "skillName": "super-crawl",
-      "recommendBin": null,
+      "recommendBin": "super-crawl-recommend",
       "doctorScript": "scripts/doctor.sh",
       "updateScript": "scripts/update.sh",
       "role": "Zero-Login 26-Platform Social/Web Intelligence (TikTok, FB, X, Threads, IG, LinkedIn, Reddit, comments, OSINT & /llms.txt).",
-      "keywords": ["crawl", "cao du lieu", "cao comment", "cao het comment", "scrape", "osint", "lay comment", "soi kenh", "doi thu", "phan tich thi truong", "tiktok data", "threads", "x.com", "r.jina.ai", "llms.txt", "tim kiem da nguon"],
+      "keywords": ["crawl", "cao du lieu", "cao comment", "cao het comment", "scrape", "osint", "lay comment", "soi kenh", "doi thu", "so sanh doi thu", "review doi thu", "phan tich thi truong", "tiktok data", "threads", "x.com", "r.jina.ai", "llms.txt", "tim kiem da nguon"],
       "chainWith": ["super-ceo", "super-auto"]
     },
     {
@@ -139,11 +139,11 @@
       "category": "Reverse Engineering",
       "repoDir": "super-rea",
       "skillName": "super-rea",
-      "recommendBin": null,
+      "recommendBin": "super-rea-recommend",
       "doctorScript": "scripts/doctor.sh",
       "updateScript": "scripts/update.sh",
       "role": "Reverse Engineering: Native Mach-O/ELF/PE, Electron ASAR, Web JS Bundles, Mobile APK/IPA, Game Memory & Protocol Forensics.",
-      "keywords": ["reverse engineer", "dich nguoc", "rea", "decompile", "ghidra", "frida", "mach-o", "apk", "asar", "unminify", "unpack", "binary", "mo file", "api an", "endpoint api"],
+      "keywords": ["reverse engineer", "dich nguoc", "rea", "decompile", "ghidra", "frida", "mach-o", "apk", "asar", "unminify", "unpack", "binary", "mo file", "api an", "endpoint api", "review mining", "replica", "feature gap"],
       "chainWith": ["super-sec", "super-dev"]
     }
   ]

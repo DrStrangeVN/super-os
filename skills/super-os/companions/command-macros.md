@@ -10,12 +10,12 @@ Trí không cần nhớ đúng từ khoá máy móc — chỉ cần gõ `/super 
 ## Nhóm 1 — App, Code, Giao diện & Bảo mật
 
 ### 1. `/super upgrade <app>` · `/super nâng cấp <app>`
-- **Hub chain:** `super-dev` → `super-sec` → `super-ui` → `super-auto`
-- **Viết tự nhiên cũng hiểu:** `"nâng cấp lại app T-Mix cho xịn hơn"`, `"cải thiện app và rà lỗi bảo mật luôn"`
-1. Chạy `super-dev-inspect <repo>` + `super-sec-audit <repo> --fix-hints` để chốt nợ kỹ thuật và lỗ hổng.
-2. Đối chiếu chuẩn T-App (`super-dev` SwiftUI/Swift 6 hoặc Electron IPC) + `super-ui` (Tahoe 26 Liquid Glass, tương phản sáng/tối).
-3. Sửa code, rebuild, chạy unit test và test live UI qua `super-auto` (Peekaboo macOS / Playwright).
-4. Tổng kết diff, exit code build/test, trạng thái bảo mật và việc nâng cấp tiếp theo.
+- **Hub chain:** `super-dev` → `super-crawl` → `super-ceo` → `super-rea` → `super-ui` → `super-sec` → `super-auto`
+- **Viết tự nhiên cũng hiểu:** `"nâng cấp lại app T-Mix cho xịn hơn"`, `"cải thiện app, soi đối thủ và bổ sung tính năng mới luôn"`
+1. **Đánh giá hiện trạng (`super-dev` + `super-sec`):** Chạy `super-dev-inspect <repo>` + `super-sec-audit <repo> --fix-hints` để chốt stack, nợ kỹ thuật, UI/T-App và lỗ hổng bảo mật.
+2. **Rà soát đối thủ & khai thác review (`super-crawl` + `super-ceo` + `super-rea`):** Quét tính năng/pricing/changelog đối thủ thực tế qua `super-crawl`; đào review/khiếu nại người dùng (App Store RSS, GitHub, Reddit, HN, Product Hunt) qua `super-rea` (`replica-entrepreneur` / `replica-recon`); lập Feature Parity + Gap Matrix qua `super-ceo` (`competitor-market-intel`).
+3. **Tự đề xuất & triển khai nâng cấp (`super-dev` + `super-ui`):** Đề xuất các tính năng đắt giá nhất dựa trên bằng chứng đối thủ, đồng thời triển khai ngay vào codebase kèm sửa concurrency, hiệu năng, bảo mật và giao diện Tahoe 26 Liquid Glass / HIG.
+4. **Build, Verify Live & Đối chiếu (`super-auto` + `super-sec`):** Build, chạy unit/E2E test, test live UI qua `super-auto` (Peekaboo macOS / Playwright), quét lại `super-sec-audit`, và xuất báo cáo Before vs. After + mức độ bắt kịp/vượt đối thủ.
 
 ### 2. `/super audit <app>` · `/super kiểm tra <app>`
 - **Hub chain:** `super-sec` → `super-dev` → `super-ui`

@@ -203,11 +203,12 @@ export function routeTask(query, opts = {}) {
   }).sort((a, b) => b.score - a.score);
 
   const primary = scored[0].score > 0 ? scored[0] : { hub: reg.hubs.find((h) => h.id === "super-ceo"), score: 0, matched: [] };
-  const organicSecondary = scored.slice(1, 5).filter((x) => x.score >= 4).map((x) => x.hub.id);
+  const organicSecondary = scored.slice(1, 7).filter((x) => x.score >= 4).map((x) => x.hub.id);
   const macroChain = macro ? (macro.chainHubs || []) : [];
-  const chainHubs = [...new Set([...organicSecondary, ...macroChain, ...(primary.hub.chainWith || [])])]
+  const maxChain = Math.max(6, macroChain.length);
+  const chainHubs = [...new Set([...macroChain, ...organicSecondary, ...(primary.hub.chainWith || [])])]
     .filter((id) => id !== primary.hub.id)
-    .slice(0, 4);
+    .slice(0, maxChain);
 
   const secondaryHubs = chainHubs
     .map((id) => reg.hubs.find((h) => h.id === id))
@@ -217,7 +218,7 @@ export function routeTask(query, opts = {}) {
   const resolvedSkills = [];
   if (opts.run !== false) {
     resolvedSkills.push(resolveHubRecommendation(primary.hub, query, realHome));
-    for (const secId of chainHubs.slice(0, 2)) {
+    for (const secId of chainHubs) {
       const secHub = reg.hubs.find((h) => h.id === secId);
       if (secHub) resolvedSkills.push(resolveHubRecommendation(secHub, query, realHome));
     }
@@ -281,14 +282,30 @@ function cmdDoctor(onlyHub) {
 function cmdUpdate(syncFlag, onlyHub) {
   const reg = loadRegistry();
   const targets = onlyHub ? reg.hubs.filter((h) => h.id === onlyHub) : reg.hubs;
+  const realHome = getRealHome();
+  const env = { ...process.env, HOME: realHome, PATH: `${realHome}/.local/bin:${process.env.PATH}` };
   let failures = 0;
   for (const hub of targets) {
-    const script = path.join(PROJECTS_ROOT, hub.repoDir, hub.updateScript);
-    if (!fs.existsSync(script)) continue;
     console.log(`--- Updating ${hub.id} ---`);
     try {
-      const args = syncFlag && hub.id !== "super-crawl" && hub.id !== "super-os" ? [script, "--sync"] : [script];
-      execFileSync("bash", args, { stdio: "inherit", env: { ...process.env, HOME: getRealHome(), PATH: `${getRealHome()}/.local/bin:${process.env.PATH}` } });
+      if (hub.id === "super-os") {
+        // Pull super-os directly without re-invoking scripts/update.sh (avoids recursion)
+        const git = gitInfo(ROOT);
+        if (git.exists && git.dirty === 0 && git.origin) {
+          execFileSync("git", ["-C", ROOT, "pull", "--ff-only"], { stdio: "inherit", env });
+        } else if (git.exists && git.dirty > 0) {
+          console.log(`WARN: ${ROOT} has local changes; skipping git pull`);
+        }
+        execFileSync("bash", [path.join(ROOT, hub.doctorScript)], { stdio: "inherit", env });
+        continue;
+      }
+      const script = path.join(PROJECTS_ROOT, hub.repoDir, hub.updateScript);
+      if (!fs.existsSync(script)) continue;
+      let args = [script];
+      if (syncFlag) {
+        args = hub.id === "super-crawl" ? [script, "--sync-upstreams"] : [script, "--sync"];
+      }
+      execFileSync("bash", args, { stdio: "inherit", env });
     } catch { failures += 1; }
   }
   if (failures > 0) process.exit(1);
@@ -540,7 +557,8 @@ function printCheatsheet() {
   console.log("  super clean-dupes [--dry-run]       Dọn symlink hỏng / bản backup cũ trong agent dirs");
 }
 
-function runSelfTest() {
+function runSelfTest(opts = {}) {
+  const isCi = Boolean(opts.ci || process.env.CI === "true");
   const reg = loadRegistry();
   const { macros } = loadMacros();
   if (!Array.isArray(reg.hubs) || reg.hubs.length !== 12) {
@@ -550,6 +568,11 @@ function runSelfTest() {
     throw new Error(`Expected 15 macros in macros.json, got ${macros?.length}`);
   }
   const hubIds = new Set(reg.hubs.map((h) => h.id));
+  for (const h of reg.hubs) {
+    if (!h.recommendBin && h.id !== "super-os") {
+      throw new Error(`Expected recommendBin configured for sub-hub ${h.id}`);
+    }
+  }
   for (const m of macros) {
     if (!hubIds.has(m.primaryHub)) throw new Error(`Macro ${m.id} references unknown primaryHub: ${m.primaryHub}`);
     for (const c of m.chainHubs || []) {
@@ -584,12 +607,27 @@ function runSelfTest() {
   ];
 
   const errs = [];
-  for (const h of reg.hubs) {
-    if (!fs.existsSync(path.join(PROJECTS_ROOT, h.repoDir))) errs.push(`Missing local repo dir: ${h.repoDir}`);
+  if (!isCi) {
+    for (const h of reg.hubs) {
+      if (!fs.existsSync(path.join(PROJECTS_ROOT, h.repoDir))) errs.push(`Missing local repo dir: ${h.repoDir}`);
+    }
   }
   for (const p of probes) {
     const out = routeTask(p.q, { run: false });
     if (out.primaryHub.id !== p.expect) errs.push(`Route probe "${p.q}" expected ${p.expect}, got ${out.primaryHub.id} (score=${out.primaryHub.score}, matched=${out.primaryHub.matched.join(",")})`);
+  }
+
+  const upgradeOut = routeTask("nâng cấp app T-Mix", { run: !isCi });
+  if (upgradeOut.detectedMacro?.id !== "upgrade") {
+    errs.push(`Upgrade probe expected macro 'upgrade', got ${upgradeOut.detectedMacro?.id}`);
+  }
+  for (const reqHub of ["super-crawl", "super-ceo", "super-rea", "super-ui", "super-sec", "super-auto"]) {
+    if (!upgradeOut.chainHubs.includes(reqHub)) {
+      errs.push(`Upgrade probe missing chainHub ${reqHub}; got ${upgradeOut.chainHubs.join(",")}`);
+    }
+    if (!isCi && !upgradeOut.resolvedSkills.some((r) => r.hubId === reqHub)) {
+      errs.push(`Upgrade probe missing resolvedSkills entry for ${reqHub}`);
+    }
   }
 
   const multi = routeTask("nâng cấp lại app T-Mix sửa giao diện bị đen thui và kiểm tra bảo mật luôn", { run: false });
@@ -616,13 +654,13 @@ function runSelfTest() {
     fs.rmSync(tmpPlist, { force: true });
   }
   if (errs.length) { console.error(errs.join("\n")); process.exit(1); }
-  console.log(`super-os self-test passed: 12 hubs, 15 macros, ${probes.length}/${probes.length} routing probes + multi-intent resolver, daemon & LaunchAgent plist verified.`);
+  console.log(`super-os self-test passed: 12 hubs, 15 macros, ${probes.length}/${probes.length} routing probes + upgrade competitor-chain resolver, daemon & LaunchAgent plist verified.`);
 }
 
 const isEntry = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname);
 if (isEntry) {
   const args = process.argv.slice(2);
-  if (args.includes("--self-test")) { runSelfTest(); process.exit(0); }
+  if (args.includes("--self-test")) { runSelfTest({ ci: args.includes("--ci") }); process.exit(0); }
   const cmd = args[0] || "cheatsheet";
   if (cmd === "--help" || cmd === "-h" || cmd === "help") { printCheatsheet(); process.exit(0); }
   if (cmd === "status") cmdStatus({ json: args.includes("--json") });

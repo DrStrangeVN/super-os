@@ -23,8 +23,13 @@ if [ "$HOME" != "$REAL_HOME" ] && [ -d "$HOME/.gemini/config/skills" ]; then
     link_both "$HOME/.gemini/config/skills" "$UNIVERSAL_OS"
   fi
 fi
-ACC6="/Users/steven/Library/Application Support/SwitchAntigravity/profiles/acc-6-1794754724/agy-home/.gemini/config/skills"
-[ -d "$ACC6" ] && link_both "$ACC6" "$UNIVERSAL_OS"
+SWITCH_ROOT="$REAL_HOME/Library/Application Support/SwitchAntigravity/profiles"
+if [ -d "$SWITCH_ROOT" ]; then
+  for prof_skills in "$SWITCH_ROOT"/*/agy-home/.gemini/config/skills; do
+    [ -d "$prof_skills" ] || continue
+    link_both "$prof_skills" "$UNIVERSAL_OS"
+  done
+fi
 
 BIN_DIR="$REAL_HOME/.local/bin"
 mkdir -p "$BIN_DIR"
