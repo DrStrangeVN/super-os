@@ -8,7 +8,7 @@
       "primaryHub": "super-dev",
       "chainHubs": ["super-crawl", "super-ceo", "super-rea", "super-ui", "super-sec", "super-auto"],
       "exactTriggers": ["upgrade", "nang cap", "cai thien app", "len doi"],
-      "prosePatterns": ["nang cap app", "nang cap lai app", "cai thien app", "len doi app", "nang cap he thong", "bo sung tinh nang", "so sanh doi thu"],
+      "prosePatterns": ["nang cap", "nang cap app", "nang cap lai app", "nang cap theo doi thu", "nang cap len", "cai thien app", "len doi app", "nang cap he thong", "bo sung tinh nang", "so sanh doi thu", "ra soat doi thu"],
       "steps": [
         "1. Baseline Current App (`super-dev` + `super-sec`): Run `super-dev-inspect <repo>` + `super-sec-audit <repo> --fix-hints` to baseline stack, architecture, UI/T-App debt, and security posture.",
         "2. Live Competitor Scan & Review Mining (`super-crawl` + `super-ceo` + `super-rea`): Scan top competitors' live features, pricing, and changelogs via `super-crawl`; mine real user complaints & missing features (App Store RSS, GitHub, Reddit, HN, Product Hunt) via `super-rea` (`replica-entrepreneur` / `replica-recon`); synthesize a Feature Parity + Gap Matrix via `super-ceo` (`competitor-market-intel`).",

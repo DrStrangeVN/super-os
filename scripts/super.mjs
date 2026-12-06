@@ -102,6 +102,8 @@ export function detectMacro(query) {
   const qNorm = stripSuperPrefix(normalize(query));
   if (!qNorm) return null;
 
+  const hasActionOverride = /\b(nang cap|cai thien app|len doi|bo sung tinh nang|sua loi|khac phuc loi|dong goi|xuat dmg|deploy production)\b/.test(qNorm);
+
   let best = null;
   for (const m of macros) {
     let score = 0;
@@ -112,6 +114,7 @@ export function detectMacro(query) {
       const tN = normalize(trig);
       if (!tN) continue;
       if (qNorm === tN || qNorm.startsWith(`${tN} `)) {
+        if (m.id === "audit" && hasActionOverride) continue;
         score += 20;
         matchType = "exact";
         matchedPatterns.push(`exact:${trig}`);
@@ -124,7 +127,7 @@ export function detectMacro(query) {
       if (!pN) continue;
       const esc = pN.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       if (new RegExp(`(?:^|\\s)${esc}(?:$|\\s)`).test(qNorm)) {
-        score += pN.includes(" ") ? 8 : 4;
+        score += pN.includes(" ") ? 8 : 5;
         matchedPatterns.push(pat);
       } else if (pN.length >= 6 && qNorm.includes(pN)) {
         score += 3;
@@ -132,7 +135,7 @@ export function detectMacro(query) {
       }
     }
 
-    if (score >= 7 && (!best || score > best.score)) {
+    if (score >= 5 && (!best || score > best.score)) {
       best = { ...m, score, matchType, matchedPatterns };
     }
   }
@@ -268,7 +271,8 @@ function cmdDoctor(onlyHub) {
       continue;
     }
     try {
-      execFileSync("bash", [script], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], env: { ...process.env, PATH: `${getRealHome()}/.local/bin:${process.env.PATH}` } });
+      const realHome = getRealHome();
+      execFileSync("bash", [script], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], env: { ...process.env, HOME: realHome, PATH: `${realHome}/.local/bin:${process.env.PATH}` } });
       console.log(`[PASS]    ${hub.id.padEnd(14)} ${hub.category}`);
     } catch (err) {
       console.log(`[FAIL]    ${hub.id.padEnd(14)} exit=${err.status}`);
@@ -617,16 +621,22 @@ function runSelfTest(opts = {}) {
     if (out.primaryHub.id !== p.expect) errs.push(`Route probe "${p.q}" expected ${p.expect}, got ${out.primaryHub.id} (score=${out.primaryHub.score}, matched=${out.primaryHub.matched.join(",")})`);
   }
 
-  const upgradeOut = routeTask("nâng cấp app T-Mix", { run: !isCi });
-  if (upgradeOut.detectedMacro?.id !== "upgrade") {
-    errs.push(`Upgrade probe expected macro 'upgrade', got ${upgradeOut.detectedMacro?.id}`);
-  }
-  for (const reqHub of ["super-crawl", "super-ceo", "super-rea", "super-ui", "super-sec", "super-auto"]) {
-    if (!upgradeOut.chainHubs.includes(reqHub)) {
-      errs.push(`Upgrade probe missing chainHub ${reqHub}; got ${upgradeOut.chainHubs.join(",")}`);
+  for (const upQ of [
+    "nâng cấp app T-Mix",
+    "kiểm tra và nâng cấp app T-Mix cho xịn hơn",
+    "đánh giá app rồi nâng cấp theo đối thủ",
+  ]) {
+    const upgradeOut = routeTask(upQ, { run: !isCi });
+    if (upgradeOut.detectedMacro?.id !== "upgrade") {
+      errs.push(`Upgrade probe "${upQ}" expected macro 'upgrade', got ${upgradeOut.detectedMacro?.id}`);
     }
-    if (!isCi && !upgradeOut.resolvedSkills.some((r) => r.hubId === reqHub)) {
-      errs.push(`Upgrade probe missing resolvedSkills entry for ${reqHub}`);
+    for (const reqHub of ["super-crawl", "super-ceo", "super-rea", "super-ui", "super-sec", "super-auto"]) {
+      if (!upgradeOut.chainHubs.includes(reqHub)) {
+        errs.push(`Upgrade probe "${upQ}" missing chainHub ${reqHub}; got ${upgradeOut.chainHubs.join(",")}`);
+      }
+      if (!isCi && !upgradeOut.resolvedSkills.some((r) => r.hubId === reqHub)) {
+        errs.push(`Upgrade probe "${upQ}" missing resolvedSkills entry for ${reqHub}`);
+      }
     }
   }
 
