@@ -10,7 +10,7 @@
       "recommendBin": null,
       "doctorScript": "scripts/doctor.sh",
       "updateScript": "scripts/update.sh",
-      "role": "Unified Control Plane, 1-click CLI (super), and Master Router (/super) across all 12 hubs.",
+      "role": "Unified Control Plane, 1-click CLI (super), and Master Router (/super) across all 13 hubs.",
       "keywords": ["super status", "quan tri super", "dong bo tat ca", "cheatsheet", "hub nao", "route", "super schedule", "super macros"],
       "chainWith": []
     },
@@ -132,7 +132,19 @@
       "updateScript": "scripts/update.sh",
       "role": "Zero-Login 26-Platform Social/Web Intelligence (TikTok, FB, X, Threads, IG, LinkedIn, Reddit, comments, OSINT & /llms.txt).",
       "keywords": ["crawl", "cao du lieu", "cao comment", "cao het comment", "scrape", "osint", "lay comment", "soi kenh", "doi thu", "so sanh doi thu", "review doi thu", "phan tich thi truong", "tiktok data", "threads", "x.com", "r.jina.ai", "llms.txt", "tim kiem da nguon"],
-      "chainWith": ["super-ceo", "super-auto"]
+      "chainWith": ["super-research", "super-ceo", "super-auto"]
+    },
+    {
+      "id": "super-research",
+      "category": "Deep Research & Niches",
+      "repoDir": "super-research",
+      "skillName": "super-research",
+      "recommendBin": "super-research-recommend",
+      "doctorScript": "scripts/doctor.sh",
+      "updateScript": "scripts/update.sh",
+      "role": "Deep Research, Niche Discovery, Idea Stress-Test (Kill Switch), VoC Pain Mining, Competitor Teardowns, TAM/SAM/SOM & Executive Proposals.",
+      "keywords": ["research", "deep research", "nghien cuu sau", "tim ngach", "ngach", "niche", "y tuong", "phan tich y tuong", "kiem dinh y tuong", "validate idea", "bao cao tong hop", "bao cao de xuat", "noi dau", "pain point", "voc", "tam sam som", "quy mo thi truong", "trend 30 ngay", "last30days", "nghien cuu nganh", "due diligence", "dinh gia", "micro saas", "san pham win"],
+      "chainWith": ["super-crawl", "super-ceo", "super-office", "super-dev"]
     },
     {
       "id": "super-rea",

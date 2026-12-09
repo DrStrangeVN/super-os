@@ -84,7 +84,7 @@ export function cmdStatus(opts = {}) {
     console.log(JSON.stringify({ projectsRoot: PROJECTS_ROOT, hubs: rows }, null, 2));
     return rows;
   }
-  console.log(`=== super-os 12-Hub Fleet Status (${PROJECTS_ROOT}) ===`);
+  console.log(`=== super-os 13-Hub Fleet Status (${PROJECTS_ROOT}) ===`);
   console.log("HUB            CATEGORY               GIT    SHA      DIRTY  ENGINES  LINK");
   for (const r of rows) {
     const gitStr = r.exists ? (r.origin ? "ok" : "local") : "MISS";
@@ -473,7 +473,7 @@ async function cmdAuditAll(args) {
   let totalCritical = 0;
   let totalHigh = 0;
   let totalMed = 0;
-  console.log("=== super-os 12-Hub Security Audit (skipping vendored engines/) ===");
+  console.log("=== super-os 13-Hub Security Audit (skipping vendored engines/) ===");
   console.log("HUB            FILES   CRIT  HIGH  MED   STATUS");
   const allFindings = [];
   for (const hub of reg.hubs) {
@@ -545,19 +545,19 @@ function cmdMacros() {
 
 function printCheatsheet() {
   const reg = loadRegistry();
-  console.log("=== BỘ 12 SUPER-* HUBS (Chỉ cần nhớ lệnh `super` hoặc `/super`) ===");
+  console.log("=== BỘ 13 SUPER-* HUBS (Chỉ cần nhớ lệnh `super` hoặc `/super`) ===");
   for (const h of reg.hubs) {
     const cmd = h.recommendBin || (h.id === "super-crawl" ? "super-crawl" : h.id === "super-os" ? "super" : `/${h.id}`);
-    console.log(`  /${h.id.padEnd(13)} | ${cmd.padEnd(22)} | ${h.role}`);
+    console.log(`  /${h.id.padEnd(14)} | ${cmd.padEnd(24)} | ${h.role}`);
   }
   console.log("\nQuản trị 1 chạm:");
-  console.log("  super macros                        In 15 mẫu lệnh ngắn & cách gõ tiếng Việt tự nhiên");
+  console.log("  super macros                        In 16 mẫu lệnh ngắn & cách gõ tiếng Việt tự nhiên");
   console.log("  super route \"<câu tiếng Việt>\"      Phân tích câu tự nhiên -> chọn hub + chain + file SKILL.md");
-  console.log("  super status                        Xem tình trạng git, engine & symlink cả 12 bộ");
-  console.log("  super doctor                        Kiểm tra sức khỏe toàn bộ 12 bộ cùng lúc");
+  console.log("  super status                        Xem tình trạng git, engine & symlink cả 13 bộ");
+  console.log("  super doctor                        Kiểm tra sức khỏe toàn bộ 13 bộ cùng lúc");
   console.log("  super update [--sync]               Cập nhật + đồng bộ upstream toàn bộ dàn");
   console.log("  super schedule install|status|run   Cài & quản lý LaunchAgent tự động sync hằng ngày");
-  console.log("  super audit-all                     Quét secret & SAST toàn bộ 12 super-* repos");
+  console.log("  super audit-all                     Quét secret & SAST toàn bộ 13 super-* repos");
   console.log("  super clean-dupes [--dry-run]       Dọn symlink hỏng / bản backup cũ trong agent dirs");
 }
 
@@ -565,11 +565,11 @@ function runSelfTest(opts = {}) {
   const isCi = Boolean(opts.ci || process.env.CI === "true");
   const reg = loadRegistry();
   const { macros } = loadMacros();
-  if (!Array.isArray(reg.hubs) || reg.hubs.length !== 12) {
-    throw new Error(`Expected 12 hubs in registry.json, got ${reg.hubs?.length}`);
+  if (!Array.isArray(reg.hubs) || reg.hubs.length !== 13) {
+    throw new Error(`Expected 13 hubs in registry.json, got ${reg.hubs?.length}`);
   }
-  if (!Array.isArray(macros) || macros.length !== 15) {
-    throw new Error(`Expected 15 macros in macros.json, got ${macros?.length}`);
+  if (!Array.isArray(macros) || macros.length !== 16) {
+    throw new Error(`Expected 16 macros in macros.json, got ${macros?.length}`);
   }
   const hubIds = new Set(reg.hubs.map((h) => h.id));
   for (const h of reg.hubs) {
@@ -596,6 +596,7 @@ function runSelfTest(opts = {}) {
     { q: "tạo video mới từ code bằng Remotion HyperFrames Veo", expect: "super-video" },
     { q: "edit video cắt khoảng lặng thêm phụ đề CapCut", expect: "super-edit" },
     { q: "cào comment tiktok x.com threads và OSINT không cần login", expect: "super-crawl" },
+    { q: "deep research tìm ngách micro-saas kiểm định ý tưởng và báo cáo đề xuất", expect: "super-research" },
     { q: "reverse engineer dịch ngược APK Mach-O và Electron ASAR", expect: "super-rea" },
     // 10 natural Vietnamese prose probes
     { q: "app T-Mix trên thanh menu bar bị đen thui chỉnh lại giao diện cho rõ đẹp hơn", expect: "super-ui" },
@@ -608,6 +609,7 @@ function runSelfTest(opts = {}) {
     { q: "kiểm tra xem repo này có lộ api key hay lỗ hổng bảo mật nào không", expect: "super-sec" },
     { q: "lên kế hoạch chiến dịch bán hàng tiktok shop và tính ltv cac quý tới", expect: "super-ceo" },
     { q: "mổ file binary app này xem nó gọi endpoint api ẩn nào", expect: "super-rea" },
+    { q: "tìm ngách app macOS ít cạnh tranh kiểm định ý tưởng rồi viết báo cáo tổng hợp đề xuất", expect: "super-research" },
   ];
 
   const errs = [];
@@ -664,7 +666,7 @@ function runSelfTest(opts = {}) {
     fs.rmSync(tmpPlist, { force: true });
   }
   if (errs.length) { console.error(errs.join("\n")); process.exit(1); }
-  console.log(`super-os self-test passed: 12 hubs, 15 macros, ${probes.length}/${probes.length} routing probes + upgrade competitor-chain resolver, daemon & LaunchAgent plist verified.`);
+  console.log(`super-os self-test passed: 13 hubs, 16 macros, ${probes.length}/${probes.length} routing probes + upgrade competitor-chain resolver, daemon & LaunchAgent plist verified.`);
 }
 
 const isEntry = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname);

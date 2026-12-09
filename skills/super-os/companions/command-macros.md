@@ -1,4 +1,4 @@
-# super-os Built-in 1-Click & Natural-Language Macros (15 Workflows)
+# super-os Built-in 1-Click & Natural-Language Macros (16 Workflows)
 
 Trí không cần nhớ đúng từ khoá máy móc — chỉ cần gõ `/super <câu tiếng Việt tự nhiên>` hoặc bất kỳ cụm ngắn nào bên dưới, agent **luôn chạy `super route "<nguyên văn câu của Trí>"`** để:
 1. Nhận diện đúng macro/ý định (1 hoặc nhiều hub phối hợp).
@@ -109,14 +109,21 @@ Trí không cần nhớ đúng từ khoá máy móc — chỉ cần gõ `/super 
 2. Tính unit economics / OKR / sprint (`super-ceo-calc`, `super-ceo-sprint`).
 3. Phối hợp `super-office` (deck/báo giá), `super-visual` (ảnh) và `super-edit`/`super-video`.
 
-### 14. `/super research <chủ đề>` · `/super nghiên cứu <chủ đề>`
-- **Hub chain:** `super-crawl` → `super-ceo`
-- **Viết tự nhiên cũng hiểu:** `"cào hết comment trên tiktok đối thủ để phân tích thị trường"`
+### 14. `/super research <chủ đề>` · `/super niche <ngách>` · `/super ý tưởng <mô tả>`
+- **Hub chain:** `super-research` → `super-crawl` → `super-ceo` → `super-office`
+- **Viết tự nhiên cũng hiểu:** `"tìm ngách micro-saas cho seller TikTok VN và báo cáo tổng hợp đề xuất"`, `"kiểm định ý tưởng app macOS có nên làm không"`
+1. Route playbook & đúng 2–3 engine qua `super-research-recommend` và khởi tạo hồ sơ 6 file bằng `super-research-brief`.
+2. Kéo dữ liệu thực chiến đa nền tảng qua `super-crawl`, chấm điểm có Kill Switch bằng `super-research-score`.
+3. Kiểm định trích nguồn & phản biện rủi ro qua `super-research-verify`, rồi bàn giao sang `super-ceo` / `super-office`.
+
+### 15. `/super crawl <url/từ khóa>` · `/super cào dữ liệu <nguồn>`
+- **Hub chain:** `super-crawl` → `super-research` → `super-ceo`
+- **Viết tự nhiên cũng hiểu:** `"cào hết comment trên tiktok đối thủ để phân tích thị trường"`, `"osint tài khoản"`
 1. Thu thập dữ liệu không cần login trên đa nền tảng qua `super-crawl`.
-2. Gom nhóm insight, phân tích số liệu (`super-ceo`).
+2. Đưa dữ liệu thô sang `super-research` (VoC / pain-point / đối thủ) và `super-ceo` (GTM).
 3. Báo cáo kèm trích nguồn và gắn nhãn `[VERIFIED]` / `[LIKELY]` / `[GUESS]`.
 
-### 15. `/super re <binary>` · `/super dịch ngược <binary>`
+### 16. `/super re <binary>` · `/super dịch ngược <binary>`
 - **Hub chain:** `super-rea` → `super-sec`
 - **Viết tự nhiên cũng hiểu:** `"mổ file binary app này xem nó gọi endpoint api ẩn nào"`, `"unpack asar"`
 1. Phân tích cấu trúc binary / Mach-O / ASAR / APK / JS bundle qua `super-rea`.

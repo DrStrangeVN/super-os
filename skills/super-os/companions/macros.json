@@ -186,16 +186,30 @@
     },
     {
       "id": "research",
-      "shortCmd": "/super research <chủ đề> · /super nghiên cứu <chủ đề>",
-      "title": "Multi-Platform Crawl, Comment Extraction & Market Intel",
-      "primaryHub": "super-crawl",
-      "chainHubs": ["super-ceo"],
-      "exactTriggers": ["research", "nghien cuu", "crawl", "cao du lieu"],
-      "prosePatterns": ["cao het comment", "cao comment", "lay comment doi thu", "soi kenh tiktok", "phan tich thi truong", "cao du lieu", "osint"],
+      "shortCmd": "/super research <chủ đề> · /super niche <ngách> · /super ý tưởng <mô tả>",
+      "title": "Deep Research, Niche Discovery, Idea Stress-Test & Executive Proposal",
+      "primaryHub": "super-research",
+      "chainHubs": ["super-crawl", "super-ceo", "super-office"],
+      "exactTriggers": ["research", "nghien cuu", "niche", "ngach", "y tuong", "deep research"],
+      "prosePatterns": ["tim ngach", "phan tich ngach", "phan tich y tuong", "kiem dinh y tuong", "bao cao tong hop", "bao cao de xuat", "nghien cuu sau", "deep research", "khai thac noi dau", "pain point", "tam sam som", "trend 30 ngay", "nghien cuu nganh", "co nen lam khong"],
       "steps": [
-        "1. Run zero-login extraction across target web/social platforms via `super-crawl` (`super_crawl_*` tools or scripts).",
-        "2. Deduplicate, cluster sentiment/objections/trends, and validate metrics (`super-ceo` for market framing).",
-        "3. Deliver cited report tagging claims `[VERIFIED]` / `[LIKELY]` / `[GUESS]`."
+        "1. Route playbook & exact 2–3 research engines via `super-research-recommend` and scaffold a 6-file dossier via `super-research-brief`.",
+        "2. Pull live multi-platform evidence via `super-crawl` and score candidates deterministically with Kill Switch via `super-research-score`.",
+        "3. Verify citations, `[VERIFIED]`/`[LIKELY]`/`[GUESS]` tags & counter-evidence via `super-research-verify`, then hand off GO verdicts to `super-ceo` / `super-office`."
+      ]
+    },
+    {
+      "id": "crawl",
+      "shortCmd": "/super crawl <url/từ khóa> · /super cào dữ liệu <nguồn>",
+      "title": "Zero-Login Multi-Platform Crawl, Comment Extraction & OSINT",
+      "primaryHub": "super-crawl",
+      "chainHubs": ["super-research", "super-ceo"],
+      "exactTriggers": ["crawl", "cao du lieu", "osint"],
+      "prosePatterns": ["cao het comment", "cao comment", "lay comment doi thu", "soi kenh tiktok", "cao du lieu", "osint"],
+      "steps": [
+        "1. Run zero-login extraction across target web/social platforms via `super-crawl` (`super_crawl_*` tools or CLI).",
+        "2. Pass raw comments/threads into `super-research` for VoC clustering, pain-point extraction & competitor matrices (and `super-ceo` for GTM framing).",
+        "3. Deliver cited findings tagging claims `[VERIFIED]` / `[LIKELY]` / `[GUESS]`."
       ]
     },
     {
