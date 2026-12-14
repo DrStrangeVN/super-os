@@ -84,7 +84,7 @@ export function cmdStatus(opts = {}) {
     console.log(JSON.stringify({ projectsRoot: PROJECTS_ROOT, hubs: rows }, null, 2));
     return rows;
   }
-  console.log(`=== super-os 13-Hub Fleet Status (${PROJECTS_ROOT}) ===`);
+  console.log(`=== super-os ${rows.length}-Hub Fleet Status (${PROJECTS_ROOT}) ===`);
   console.log("HUB            CATEGORY               GIT    SHA      DIRTY  ENGINES  LINK");
   for (const r of rows) {
     const gitStr = r.exists ? (r.origin ? "ok" : "local") : "MISS";
@@ -352,7 +352,7 @@ export function buildLaunchdPlist({ hour = 8, minute = 30, sync = true, realHome
     <key>HOME</key>
     <string>${realHome}</string>
     <key>PATH</key>
-    <string>/opt/homebrew/bin:/usr/local/bin:${realHome}/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <string>${realHome}/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:${realHome}/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
   </dict>
   <key>StandardOutPath</key>
   <string>${stdoutLog}</string>
@@ -473,7 +473,7 @@ async function cmdAuditAll(args) {
   let totalCritical = 0;
   let totalHigh = 0;
   let totalMed = 0;
-  console.log("=== super-os 13-Hub Security Audit (skipping vendored engines/) ===");
+  console.log(`=== super-os ${reg.hubs.length}-Hub Security Audit (skipping vendored engines/) ===`);
   console.log("HUB            FILES   CRIT  HIGH  MED   STATUS");
   const allFindings = [];
   for (const hub of reg.hubs) {
@@ -545,19 +545,20 @@ function cmdMacros() {
 
 function printCheatsheet() {
   const reg = loadRegistry();
-  console.log("=== BỘ 13 SUPER-* HUBS (Chỉ cần nhớ lệnh `super` hoặc `/super`) ===");
+  const { macros } = loadMacros();
+  console.log(`=== BỘ ${reg.hubs.length} SUPER-* HUBS (Chỉ cần nhớ lệnh \`super\` hoặc \`/super\`) ===`);
   for (const h of reg.hubs) {
     const cmd = h.recommendBin || (h.id === "super-crawl" ? "super-crawl" : h.id === "super-os" ? "super" : `/${h.id}`);
     console.log(`  /${h.id.padEnd(14)} | ${cmd.padEnd(24)} | ${h.role}`);
   }
   console.log("\nQuản trị 1 chạm:");
-  console.log("  super macros                        In 16 mẫu lệnh ngắn & cách gõ tiếng Việt tự nhiên");
+  console.log(`  super macros                        In ${macros.length} mẫu lệnh ngắn & cách gõ tiếng Việt tự nhiên`);
   console.log("  super route \"<câu tiếng Việt>\"      Phân tích câu tự nhiên -> chọn hub + chain + file SKILL.md");
-  console.log("  super status                        Xem tình trạng git, engine & symlink cả 13 bộ");
-  console.log("  super doctor                        Kiểm tra sức khỏe toàn bộ 13 bộ cùng lúc");
+  console.log(`  super status                        Xem tình trạng git, engine & symlink cả ${reg.hubs.length} bộ`);
+  console.log(`  super doctor                        Kiểm tra sức khỏe toàn bộ ${reg.hubs.length} bộ cùng lúc`);
   console.log("  super update [--sync]               Cập nhật + đồng bộ upstream toàn bộ dàn");
   console.log("  super schedule install|status|run   Cài & quản lý LaunchAgent tự động sync hằng ngày");
-  console.log("  super audit-all                     Quét secret & SAST toàn bộ 13 super-* repos");
+  console.log(`  super audit-all                     Quét secret & SAST toàn bộ ${reg.hubs.length} super-* repos`);
   console.log("  super clean-dupes [--dry-run]       Dọn symlink hỏng / bản backup cũ trong agent dirs");
 }
 
@@ -565,11 +566,11 @@ function runSelfTest(opts = {}) {
   const isCi = Boolean(opts.ci || process.env.CI === "true");
   const reg = loadRegistry();
   const { macros } = loadMacros();
-  if (!Array.isArray(reg.hubs) || reg.hubs.length !== 13) {
-    throw new Error(`Expected 13 hubs in registry.json, got ${reg.hubs?.length}`);
+  if (!Array.isArray(reg.hubs) || reg.hubs.length !== 14) {
+    throw new Error(`Expected 14 hubs in registry.json, got ${reg.hubs?.length}`);
   }
-  if (!Array.isArray(macros) || macros.length !== 16) {
-    throw new Error(`Expected 16 macros in macros.json, got ${macros?.length}`);
+  if (!Array.isArray(macros) || macros.length !== 18) {
+    throw new Error(`Expected 18 macros in macros.json, got ${macros?.length}`);
   }
   const hubIds = new Set(reg.hubs.map((h) => h.id));
   for (const h of reg.hubs) {
@@ -589,6 +590,9 @@ function runSelfTest(opts = {}) {
     { q: "xây chiến lược marketing TikTok Shop và OKR CFO LTV CAC", expect: "super-ceo" },
     { q: "soạn công văn Nghị định 30 hợp đồng lao động Excel P&L", expect: "super-office" },
     { q: "code app macOS SwiftUI và Next.js Supabase debug", expect: "super-dev" },
+    { q: "viết app desktop macOS bằng Rust Tauri GPUI Liquid Glass và Axum WASM", expect: "super-rust" },
+    { q: "chuyển app Electron và web của tôi sang Rust dùng rust-anything cho nhẹ RAM", expect: "super-rust" },
+    { q: "dùng rust viết tool CLI và tối ưu hiệu năng PGO", expect: "super-rust" },
     { q: "tạo MCP server workflow n8n và Playwright tự động hóa", expect: "super-auto" },
     { q: "audit bảo mật SAST tìm rò rỉ secret key và RLS", expect: "super-sec" },
     { q: "thiết kế giao diện Liquid Glass Tahoe 26 tối giản", expect: "super-ui" },
@@ -665,8 +669,17 @@ function runSelfTest(opts = {}) {
   } finally {
     fs.rmSync(tmpPlist, { force: true });
   }
+  const rustifyOut = routeTask("chuyển app Electron sang Rust dùng rust-anything", { run: !isCi });
+  if (rustifyOut.detectedMacro?.id !== "rustify" || rustifyOut.primaryHub.id !== "super-rust") {
+    errs.push(`Rustify probe expected macro 'rustify' + primary 'super-rust', got macro=${rustifyOut.detectedMacro?.id} primary=${rustifyOut.primaryHub.id}`);
+  }
+  const rustBuildOut = routeTask("viết app bằng Rust cho macOS dùng GPUI Liquid Glass", { run: !isCi });
+  if (rustBuildOut.detectedMacro?.id !== "rust" || rustBuildOut.primaryHub.id !== "super-rust") {
+    errs.push(`Rust build probe expected macro 'rust' + primary 'super-rust', got macro=${rustBuildOut.detectedMacro?.id} primary=${rustBuildOut.primaryHub.id}`);
+  }
+
   if (errs.length) { console.error(errs.join("\n")); process.exit(1); }
-  console.log(`super-os self-test passed: 13 hubs, 16 macros, ${probes.length}/${probes.length} routing probes + upgrade competitor-chain resolver, daemon & LaunchAgent plist verified.`);
+  console.log(`super-os self-test passed: ${reg.hubs.length} hubs, ${macros.length} macros, ${probes.length}/${probes.length} routing probes + upgrade/rust/rustify resolvers, daemon & LaunchAgent plist verified.`);
 }
 
 const isEntry = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname);

@@ -1,4 +1,4 @@
-# super-os Built-in 1-Click & Natural-Language Macros (16 Workflows)
+# super-os Built-in 1-Click & Natural-Language Macros (18 Workflows)
 
 Trí không cần nhớ đúng từ khoá máy móc — chỉ cần gõ `/super <câu tiếng Việt tự nhiên>` hoặc bất kỳ cụm ngắn nào bên dưới, agent **luôn chạy `super route "<nguyên văn câu của Trí>"`** để:
 1. Nhận diện đúng macro/ý định (1 hoặc nhiều hub phối hợp).
@@ -51,6 +51,20 @@ Trí không cần nhớ đúng từ khoá máy móc — chỉ cần gõ `/super 
 1. Chốt stack & kiến trúc qua `super-dev-recommend` + `super-ui-recommend`.
 2. Code hoàn chỉnh, viết test và áp UI sạch (`super-ui`).
 3. Quét `super-sec-audit` + verify build/test sạch.
+
+### 7. `/super rust <mô tả>` · `/super viết app bằng rust <mô tả>`
+- **Hub chain:** `super-rust` → `super-ui` → `super-sec` → `super-auto`
+- **Viết tự nhiên cũng hiểu:** `"viết app desktop macOS bằng Rust có hiệu ứng Liquid Glass"`, `"dùng Rust làm backend Axum API"`, `"viết tool CLI bằng Rust"`
+1. Chọn stack tối ưu qua `super-rust-recommend` (Tauri v2, GPUI Liquid Glass, Dioxus, Leptos, Axum, Workers-rs, CLI/TUI) và dựng khung bằng `super-rust-scaffold`.
+2. Code Rust an toàn theo chuẩn 265 rules (`leonardomso-rust` + Microsoft Guidelines) và đồng bộ UI với `super-ui`.
+3. Chạy cổng kiểm định Rust (`cargo fmt`, `cargo clippy -- -D warnings`, `cargo nextest`, `cargo audit`, `super-sec-audit`) và test chạy thật (`super-auto`).
+
+### 8. `/super rustify <đường dẫn app>` · `/super chuyển sang rust <app>`
+- **Hub chain:** `super-rust` → `super-dev` → `super-ui` → `super-sec` → `super-auto`
+- **Viết tự nhiên cũng hiểu:** `"chuyển app Electron này sang Rust cho nhẹ RAM"`, `"viết lại web/backend Python/TS sang Rust"`, `"chuyển đổi nhanh dự án sang Rust với rust-anything"`
+1. Quét dự án gốc bằng `super-rust-inspect <repo>` để chọn đúng tầng chuyển đổi: Tầng 1 (bọc Tauri v2 / tách lõi NAPI-RS, PyO3, WASM), Tầng 2 (`rust-anything` port từng phần + `rewrite-rs`), hoặc Tầng 3 (`google-migrate-rust` 100% Safe Rust + SIMD/PGO).
+2. Ghi nhận hành vi gốc (`record`/golden tests), port từng module và đối chiếu 1-1 (`diff` & `gate`).
+3. Chạy đầy đủ kiểm định build/clippy/test/audit, benchmark tốc độ & RAM trước/sau rồi kiểm thử live (`super-auto`).
 
 ### 7. `/super ship <app>` · `/super release <app>`
 - **Hub chain:** `super-sec` → `super-dev` → `super-office` → `super-auto`

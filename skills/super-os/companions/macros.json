@@ -87,6 +87,34 @@
       ]
     },
     {
+      "id": "rust",
+      "shortCmd": "/super rust <mô tả> · /super viết app bằng rust <mô tả>",
+      "title": "Build Native Desktop, Web, API, WASM or CLI App in Rust",
+      "primaryHub": "super-rust",
+      "chainHubs": ["super-ui", "super-sec", "super-auto"],
+      "exactTriggers": ["rust", "viet app bang rust", "tao app bang rust", "dung rust", "app rust"],
+      "prosePatterns": ["bang rust", "dung rust", "viet app bang rust", "tao app bang rust", "tao app moi bang rust", "lam web bang rust", "viet tool bang rust", "backend rust", "api rust", "tauri v2", "gpui", "dioxus", "leptos", "axum", "workers-rs", "wasm-bindgen"],
+      "steps": [
+        "1. Route the exact Rust stack & playbook via `super-rust-recommend --query \"<goal>\"` (Tauri v2, GPUI Liquid Glass, Dioxus, Leptos, Axum, Workers-rs, or CLI/TUI) and bootstrap with `super-rust-scaffold`.",
+        "2. Implement safe idiomatic Rust enforcing `super-rust` 265 rules + `super-ui` visual tokens (Apple Tahoe 26 Liquid Glass / Linear precision).",
+        "3. Run the Rust ship gate (`cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo nextest run`, `cargo audit`, `super-sec-audit`) and live runtime verification (`super-auto`)."
+      ]
+    },
+    {
+      "id": "rustify",
+      "shortCmd": "/super rustify <repo> · /super chuyển sang rust <repo>",
+      "title": "Fast Any-App / Web / Language Migration & Rewrite to Rust (Rust Everything)",
+      "primaryHub": "super-rust",
+      "chainHubs": ["super-dev", "super-ui", "super-sec", "super-auto"],
+      "exactTriggers": ["rustify", "chuyen sang rust", "viet lai bang rust", "rewrite in rust", "rust anything", "rust everything"],
+      "prosePatterns": ["sang rust", "chuyen sang rust", "chuyen app sang rust", "chuyen web sang rust", "chuyen doi sang rust", "viet lai bang rust", "rewrite in rust", "port to rust", "migrate to rust", "convert to rust", "electron sang tauri", "electron to tauri", "python sang rust", "typescript sang rust", "doi sang rust", "toi uu sang rust", "rust-anything", "rust anything", "rust everything"],
+      "steps": [
+        "1. Inspect the source repo first with `super-rust-inspect <repo>` to pick the optimal tier: Tier 1 (Tauri v2 shell wrap / NAPI-RS / PyO3 / WASM offload), Tier 2 (`rust-anything` piece-by-piece parity port + `rewrite-rs`), or Tier 3 (`google-migrate-rust` 100% Safe Rust + SIMD/PGO).",
+        "2. Record baseline golden outputs & benchmarks from the original app, then port module-by-module verifying exact parity (`rust-anything diff` & `gate`).",
+        "3. Run `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo nextest run`, `cargo audit`, `super-sec-audit`, benchmark Before vs After, and verify the live running Rust build (`super-auto`)."
+      ]
+    },
+    {
       "id": "ship",
       "shortCmd": "/super ship <app> · /super release <app>",
       "title": "Pre-Release Security, Codesign, Packaging & Ship Gate",

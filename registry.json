@@ -10,7 +10,7 @@
       "recommendBin": null,
       "doctorScript": "scripts/doctor.sh",
       "updateScript": "scripts/update.sh",
-      "role": "Unified Control Plane, 1-click CLI (super), and Master Router (/super) across all 13 hubs.",
+      "role": "Unified Control Plane, 1-click CLI (super), and Master Router (/super) across all 14 hubs.",
       "keywords": ["super status", "quan tri super", "dong bo tat ca", "cheatsheet", "hub nao", "route", "super schedule", "super macros"],
       "chainWith": []
     },
@@ -49,6 +49,18 @@
       "role": "Full-Stack Web (Next.js/Vercel), Backend API/Postgres/Supabase, Cloudflare Workers/DO, SwiftUI/macOS T-Apps, Electron, TDD & Debug.",
       "keywords": ["lap trinh", "nextjs", "react", "fastapi", "backend", "postgres", "supabase", "cloudflare", "workers", "swift", "swiftui", "macos", "t-app", "electron", "tdd", "debug", "fix bug", "sua loi", "bi lag", "bi crash", "treo app", "ro ri bo nho", "toi uu lai", "nang cap", "refactor", "git", "ci/cd"],
       "chainWith": ["super-ui", "super-sec", "super-auto"]
+    },
+    {
+      "id": "super-rust",
+      "category": "Rust Engineering & Rewrite",
+      "repoDir": "super-rust",
+      "skillName": "super-rust",
+      "recommendBin": "super-rust-recommend",
+      "doctorScript": "scripts/doctor.sh",
+      "updateScript": "scripts/update.sh",
+      "role": "Rust Apps (Tauri v2, GPUI Liquid Glass, Dioxus, Leptos, Axum, Workers-rs, WASM), Perf/PGO, FFI (PyO3/NAPI-RS/UniFFI) & Any-App-to-Rust Rewrite (rust-anything).",
+      "keywords": ["rust", "bang rust", "dung rust", "sang rust", "viet app bang rust", "tao app bang rust", "chuyen sang rust", "chuyen app sang rust", "chuyen web sang rust", "chuyen doi sang rust", "viet lai bang rust", "rewrite in rust", "port to rust", "migrate to rust", "rustify", "rust-anything", "rust anything", "rust everything", "cargo", "crate", "clippy", "tauri", "tauri v2", "electron sang tauri", "gpui", "gpui-kit", "dioxus", "leptos", "axum", "loco", "workers-rs", "wasm", "wasm-pack", "pyo3", "napi-rs", "uniffi", "c2rust", "unsafe rust", "borrow checker"],
+      "chainWith": ["super-ui", "super-sec", "super-dev", "super-auto"]
     },
     {
       "id": "super-auto",
