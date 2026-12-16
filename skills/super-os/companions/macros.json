@@ -124,8 +124,22 @@
       "prosePatterns": ["xuat dmg", "deploy production", "ky ma", "dong goi release", "phat hanh phien ban", "notarize"],
       "steps": [
         "1. Run `super-sec-audit <repo> --fail-on-high` (`CRITICAL=0, HIGH=0` required).",
-        "2. Verify release build, macOS codesign/notarization or deploy env vars (`super-dev`).",
+        "2. Verify release build, macOS codesign/notarization or deploy env vars (`super-dev`), and for mobile/MAS apps run `super-dev-store-check <repo> --fail-on blocker`.",
         "3. Draft crisp changelog/release notes (`super-office`) and run final release smoke test (`super-auto`)."
+      ]
+    },
+    {
+      "id": "store-check",
+      "shortCmd": "/super store-check <app> · /super check store <app>",
+      "title": "App Store & Google Play Pre-Submission Compliance Audit & Release Gate",
+      "primaryHub": "super-dev",
+      "chainHubs": ["super-sec", "super-ui", "super-ceo", "super-auto"],
+      "exactTriggers": ["store-check", "store check", "check store", "preflight", "check app store", "kiem tra store"],
+      "prosePatterns": ["len app store", "len google play", "len play store", "truoc khi len store", "check app truoc khi len", "kiem tra app truoc khi len", "chuan app store", "chuan google play", "app store compliance", "app store rejection", "bi tu choi app store", "bi tu choi google play", "nop app len store"],
+      "steps": [
+        "1. Run Automated Static & Security Gates (`super-dev` + `super-sec`): Execute `super-dev-store-check <repo> --fail-on blocker`, `super-sec-audit <repo> --fail-on-high`, and optionally the vendored `app-store-compliance-guard.sh` (77+ upstream rules) to flag missing Info.plist usage descriptions, PrivacyInfo.xcprivacy (ITMS-91053), targetSdk < 36, Play Billing < 8, AD_ID mismatch, IAP Restore Purchases, Sign in with Apple, and AI consent.",
+        "2. Verify Physical-Device & Console Readiness (`super-dev` Lane 7): Scaffold/update `.app-review-readiness.json` and `REVIEW-NOTES.md` via `super-dev-store-check <repo> --init-readiness`; verify demo account (no 2FA) on live production backend, Data Safety / Privacy Labels parity for all SDKs, real-device account deletion + HTTP 200 web deletion URL, dual SHA-1 (Play), and 2026–2027 deadlines (Vietnam Decree 147, Xcode 26/27, 12 testers × 14 days).",
+        "3. Listing, Paywall, UI & Live Verification (`super-ui` + `super-ceo` + `super-auto`): Audit screenshots/HIG/adaptive layout (`super-ui`), ASO & non-manipulative paywall copy (`super-ceo`), and run real-device smoke checks + walkthrough recording (`super-auto`) until verdict is CLEAR."
       ]
     },
     {

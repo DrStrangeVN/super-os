@@ -46,8 +46,8 @@
       "recommendBin": "super-dev-recommend",
       "doctorScript": "scripts/doctor.sh",
       "updateScript": "scripts/update.sh",
-      "role": "Full-Stack Web (Next.js/Vercel), Backend API/Postgres/Supabase, Cloudflare Workers/DO, SwiftUI/macOS T-Apps, Electron, TDD & Debug.",
-      "keywords": ["lap trinh", "nextjs", "react", "fastapi", "backend", "postgres", "supabase", "cloudflare", "workers", "swift", "swiftui", "macos", "t-app", "electron", "tdd", "debug", "fix bug", "sua loi", "bi lag", "bi crash", "treo app", "ro ri bo nho", "toi uu lai", "nang cap", "refactor", "git", "ci/cd"],
+      "role": "Full-Stack Web (Next.js/Vercel), Backend API/Postgres/Supabase, Cloudflare Workers/DO, SwiftUI/macOS T-Apps, Electron, App Store/Google Play Compliance, TDD & Debug.",
+      "keywords": ["lap trinh", "nextjs", "react", "fastapi", "backend", "postgres", "supabase", "cloudflare", "workers", "swift", "swiftui", "macos", "t-app", "electron", "tdd", "debug", "fix bug", "sua loi", "bi lag", "bi crash", "treo app", "ro ri bo nho", "toi uu lai", "nang cap", "refactor", "git", "ci/cd", "app store", "google play", "play store", "len app store", "len google play", "len store", "store compliance", "store check", "preflight", "app review", "data safety", "privacy manifest", "tu choi app"],
       "chainWith": ["super-ui", "super-sec", "super-auto"]
     },
     {

@@ -102,7 +102,7 @@ export function detectMacro(query) {
   const qNorm = stripSuperPrefix(normalize(query));
   if (!qNorm) return null;
 
-  const hasActionOverride = /\b(nang cap|cai thien app|len doi|bo sung tinh nang|sua loi|khac phuc loi|dong goi|xuat dmg|deploy production)\b/.test(qNorm);
+  const hasActionOverride = /\b(nang cap|cai thien app|len doi|bo sung tinh nang|sua loi|khac phuc loi|dong goi|xuat dmg|deploy production|len app store|len google play|len play store|len store|store check|store-check|preflight|app store|google play)\b/.test(qNorm);
 
   let best = null;
   for (const m of macros) {
@@ -569,8 +569,8 @@ function runSelfTest(opts = {}) {
   if (!Array.isArray(reg.hubs) || reg.hubs.length !== 14) {
     throw new Error(`Expected 14 hubs in registry.json, got ${reg.hubs?.length}`);
   }
-  if (!Array.isArray(macros) || macros.length !== 18) {
-    throw new Error(`Expected 18 macros in macros.json, got ${macros?.length}`);
+  if (!Array.isArray(macros) || macros.length !== 19) {
+    throw new Error(`Expected 19 macros in macros.json, got ${macros?.length}`);
   }
   const hubIds = new Set(reg.hubs.map((h) => h.id));
   for (const h of reg.hubs) {
@@ -676,6 +676,10 @@ function runSelfTest(opts = {}) {
   const rustBuildOut = routeTask("viết app bằng Rust cho macOS dùng GPUI Liquid Glass", { run: !isCi });
   if (rustBuildOut.detectedMacro?.id !== "rust" || rustBuildOut.primaryHub.id !== "super-rust") {
     errs.push(`Rust build probe expected macro 'rust' + primary 'super-rust', got macro=${rustBuildOut.detectedMacro?.id} primary=${rustBuildOut.primaryHub.id}`);
+  }
+  const storeCheckOut = routeTask("kiểm tra app trước khi lên App Store và Google Play cho đủ chuẩn", { run: !isCi });
+  if (storeCheckOut.detectedMacro?.id !== "store-check" || storeCheckOut.primaryHub.id !== "super-dev") {
+    errs.push(`Store-check probe expected macro 'store-check' + primary 'super-dev', got macro=${storeCheckOut.detectedMacro?.id} primary=${storeCheckOut.primaryHub.id}`);
   }
 
   if (errs.length) { console.error(errs.join("\n")); process.exit(1); }

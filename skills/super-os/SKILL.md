@@ -13,11 +13,11 @@ Trí's single control plane for ALL **14 `super-*` hubs**. Trí normally writes 
 super route "<nguyên văn câu yêu cầu của Trí>"
 ```
 
-1. **Always Run `super route`:** On ANY `/super <câu tự nhiên hoặc macro>` request, run `super route "<raw request>"` (or read `companions/command-macros.md` if CLI is unavailable). It automatically detects any of the **18 macros** (`upgrade`, `audit`, `ui`, `test`, `fix`, `build`, `rust`, `rustify`, `ship`, `auto`, `doc`, `design`, `video`, `edit`, `launch`, `research`, `crawl`, `re`), picks Primary + Chain hubs, runs sub-recommenders, and lists exact files + steps.
+1. **Always Run `super route`:** On ANY `/super <câu tự nhiên hoặc macro>` request, run `super route "<raw request>"` (or read `companions/command-macros.md` if CLI is unavailable). It automatically detects any of the **19 macros** (`upgrade`, `audit`, `ui`, `test`, `fix`, `build`, `rust`, `rustify`, `ship`, `store-check`, `auto`, `doc`, `design`, `video`, `edit`, `launch`, `research`, `crawl`, `re`), picks Primary + Chain hubs, runs sub-recommenders, and lists exact files + steps.
 2. **Load Only Resolved Repos:** Read ONLY the returned `SKILL.md` (`~/.agents/skills/<hub>/SKILL.md`), playbook/preset, and `engineRefs` — never bulk-load unrelated engines.
 3. **Execute All Steps End-to-End:** Follow the returned `Ordered Execution Steps` across chained hubs without asking Trí to repeat instructions.
 
-## 18 Built-in Macros & Natural-Language Intents
+## 19 Built-in Macros & Natural-Language Intents
 
 | Short Trigger | Natural Vietnamese Examples | Primary → Chain Hubs |
 |---|---|---|
@@ -30,6 +30,7 @@ super route "<nguyên văn câu yêu cầu của Trí>"
 | `rust` · `dùng rust` | "viết app desktop/web/API/CLI bằng Rust (Tauri/GPUI/Dioxus/Axum)" | `super-rust` → `super-ui`, `super-sec`, `super-auto` |
 | `rustify` · `chuyển sang rust` | "chuyển app Electron/web/Python/TS sang Rust, rust-anything" | `super-rust` → `super-dev`, `super-ui`, `super-sec`, `super-auto` |
 | `ship` · `release` | "đóng gói dmg, ký mã, deploy production" | `super-sec` → `super-dev`, `super-office`, `super-auto` |
+| `store-check` · `preflight` | "kiểm tra app trước khi lên App Store và Google Play, sửa reject" | `super-dev` → `super-sec`, `super-ui`, `super-ceo`, `super-auto` |
 | `auto` · `tự động hóa` | "viết bot telegram, n8n, mcp server" | `super-auto` → `super-dev` |
 | `doc` · `tài liệu` | "soạn hợp đồng VN, file excel, làm slide" | `super-office` → `super-ceo` |
 | `design` · `thiết kế` | "app icon, sơ đồ, logo, thumbnail" | `super-visual` → `super-ui` |

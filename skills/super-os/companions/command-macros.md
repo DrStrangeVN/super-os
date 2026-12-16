@@ -1,4 +1,4 @@
-# super-os Built-in 1-Click & Natural-Language Macros (18 Workflows)
+# super-os Built-in 1-Click & Natural-Language Macros (19 Workflows)
 
 Trí không cần nhớ đúng từ khoá máy móc — chỉ cần gõ `/super <câu tiếng Việt tự nhiên>` hoặc bất kỳ cụm ngắn nào bên dưới, agent **luôn chạy `super route "<nguyên văn câu của Trí>"`** để:
 1. Nhận diện đúng macro/ý định (1 hoặc nhiều hub phối hợp).
@@ -70,8 +70,15 @@ Trí không cần nhớ đúng từ khoá máy móc — chỉ cần gõ `/super 
 - **Hub chain:** `super-sec` → `super-dev` → `super-office` → `super-auto`
 - **Viết tự nhiên cũng hiểu:** `"đóng gói release xuất dmg ký mã rồi deploy production"`
 1. Chạy `super-sec-audit <repo> --fail-on-high` (`CRITICAL=0, HIGH=0`).
-2. Kiểm tra release build, `codesign`/notarize, env vars (`super-dev`).
+2. Kiểm tra release build, `codesign`/notarize, env vars (`super-dev`), và chạy `super-dev-store-check <repo>` nếu là app lên Store.
 3. Viết changelog/release notes (`super-office`) và smoke test bản release (`super-auto`).
+
+### 8. `/super store-check <app>` · `/super check store <app>` · `/super preflight <app>`
+- **Hub chain:** `super-dev` → `super-sec` → `super-ui` → `super-ceo` → `super-auto`
+- **Viết tự nhiên cũng hiểu:** `"kiểm tra app trước khi lên App Store và Google Play"`, `"check chuẩn app store và google play"`, `"app bị từ chối App Store sửa thế nào"`
+1. **Cổng Quét Tĩnh & Bảo Mật (`super-dev` + `super-sec`):** Chạy `super-dev-store-check <repo> --fail-on blocker`, `super-sec-audit <repo> --fail-on-high` và `app-store-compliance-guard.sh` kiểm tra `Info.plist`, `PrivacyInfo.xcprivacy`, `targetSdk >= 36`, Play Billing `>= 8`, `AD_ID`, `Restore Purchases`, `Sign in with Apple`, AI consent & deadline 2026–2027.
+2. **Cổng Thiết Bị Thật & Console (`super-dev` Lane 7):** Khởi tạo/kiểm tra `.app-review-readiness.json` và `REVIEW-NOTES.md` (`--init-readiness`), xác minh tài khoản demo (tắt 2FA), backend production, Privacy Labels / Data Safety khớp mọi SDK, xóa tài khoản thật + Web URL HTTP 200, 2 mã SHA-1 (Play), Nghị định 147 VN & 12 testers × 14 ngày.
+3. **Listing, Paywall & Xác Minh Live (`super-ui` + `super-ceo` + `super-auto`):** Soát screenshot/adaptive layout (`super-ui`), ASO & paywall sạch không dark pattern (`super-ceo`), test luồng thật + quay video walkthrough (`super-auto`) tới khi ra `CLEAR`.
 
 ---
 
